@@ -1011,6 +1011,10 @@ body.legacy-safari nav{background:var(--glass2);}
                 <div class="sc-l"><span class="scico">🚪</span><span class="scname">Furtka</span></div>
                 <span class="scstate" id="ss-furtka">--</span>
               </div>
+              <div class="statecard sc-emerald" id="sc-choinka" onclick="tSwitch('switch.ekspres_socket_2');uStateCard('switch.ekspres_socket_2','sc-choinka','ss-choinka','Świeci','Zgaszona')">
+                <div class="sc-l"><span class="scico">🎄</span><span class="scname">Choinka</span></div>
+                <span class="scstate" id="ss-choinka">--</span>
+              </div>
             </div>
           </div>
 
@@ -2569,6 +2573,7 @@ function upd(){
 
   uStateCard('switch.smart_switch_b78c','sc-brama','ss-brama','Impuls…','Naciśnij'); // przekaźnik impulsowy — HA nie zna położenia bramy
   uStateCard('switch.furtka','sc-furtka','ss-furtka','Otwarta','Zamknięta');
+  uStateCard('switch.ekspres_socket_2','sc-choinka','ss-choinka','Świeci','Zgaszona');
   updEnergyCard();
   tx('ft2', fmt1(st('sensor.lodowka_fridge_temperature')));
   tx('fzt', fmt1(st('sensor.lodowka_freezer_temperature')));
