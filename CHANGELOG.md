@@ -2,6 +2,23 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [11.13.41] — 2026-12-19
+
+### Zmienione
+- **Kamery płynniej na iPadzie 4.** Źródłem są teraz kamery z Frigate (`camera.front_2`, `camera.tyl_2`): Frigate trzyma ostatnią klatkę w pamięci i oddaje ją od ręki, zamiast budzić kamerę EZVIZ przy każdej migawce. Gdy Frigate jest niedostępny, panel sam wraca na `camera.front` / `camera.tyl`.
+- Migawki pobierane w rozmiarze kafla (`width`/`height` w `camera_proxy`, maks. 1280 px) zamiast pełnej rozdzielczości — mniej danych i dekodowania na A6X.
+- Odświeżanie co ~1 s zamiast co 3 s; następna klatka dopiero po przyjściu poprzedniej.
+- Gotowa klatka jest podmieniana w całości zamiast ponownego ustawiania `src` — bez drugiego pobrania tego samego obrazu i bez mignięć.
+- Encje Frigate dopisane do `POLL_IDS`.
+
+## [11.13.40] — 2026-12-19
+
+### Zmienione
+- **Lodówka w jednym kafelku** — jedna ikona lodówki z zamrażarką (SVG zamiast emoji 🧊, którego iOS 10 nie ma) i obie temperatury obok siebie; kafel zajmuje teraz jedno pole siatki zamiast dwóch.
+
+### Dodane
+- **Choinka** (`switch.ekspres_socket_2`) — kafel na widoku Dom obok lodówki. Włączona: kolorowe lampki migoczą, świeci gwiazda, kafel się podświetla. Wyłączona: choinka ze zgaszonymi lampkami. Dotknięcie włącza/wyłącza. Encja dopisana do `POLL_IDS` (wcześniej jej brakowało, więc stan był zawsze „--”); karta Choinka z prawej kolumny usunięta.
+
 ## [11.13.39] — 2026-11-09
 
 ### Dodane
