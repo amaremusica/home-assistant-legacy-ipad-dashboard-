@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<!-- build: v11.13.47 -->
+<!-- build: v11.13.48 -->
 <title>Dom</title>
 <style>
 :root {
@@ -1482,7 +1482,7 @@ function sGet(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e
 function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}_st[k]=v;}
 
 // CONFIG
-var BUILD='11.13.47';
+var BUILD='11.13.48';
 var HA='',TOK='',DIM=45000;
 var updRemote='';
 var fetchBusy=false;
@@ -3168,8 +3168,8 @@ function uXmas(){
   if(ti) ti.setAttribute('class',on?'lit':'');
 }
 function xmasTick(force){
-  var a=xmasActive();
-  if(a!==xmasOn||force){
+  var a=xmasActive(), has=/\bxmas\b/.test(document.body.className);
+  if(a!==xmasOn||a!==has||force){
     xmasOn=a;
     var c=document.body.className.replace(/\s*\bxmas\b/g,'');
     document.body.className=a?(c+' xmas').replace(/^\s+/,''):c;
@@ -5146,6 +5146,7 @@ function setTheme(t){
   sSet('theme',t);
   var cls=(t==='light')?'light':'';
   if(document.body.className.indexOf('legacy-safari')>=0) cls=(cls?cls+' ':'')+'legacy-safari';
+  if(xmasOn) cls=(cls?cls+' ':'')+'xmas'; // nie kasuj trybu świątecznego przy zmianie motywu
   document.body.className=cls;
   applyBg();
   var bd=document.getElementById('btn-dark');

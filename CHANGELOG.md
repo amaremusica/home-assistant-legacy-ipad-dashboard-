@@ -2,6 +2,11 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [11.13.48] — 2026-12-19
+
+### Naprawione
+- **Tryb świąteczny nie włączał się na iPadzie.** Przełączanie motywu (`setTheme`, wywoływane przy starcie i przy zmianie koloru) nadpisywało klasy strony i kasowało `xmas`, a tryb świąteczny sprawdzał tylko zmianę sezonu, więc klasy nie przywracał. Teraz motyw zachowuje tryb świąteczny, a co 30 s tryb sam się przywraca, gdyby coś go zdjęło.
+
 ## [11.13.47] — 2026-12-19
 
 ### Powiadomienia na panelu 🔔
