@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<!-- build: v11.13.45 -->
+<!-- build: v11.13.46 -->
 <title>Dom</title>
 <style>
 :root {
@@ -752,6 +752,36 @@ body.light .amb-l,body.light .amb-r,body.light .amb-m{opacity:0.22;}
 body.light header,body.light nav{background:transparent;}
 body.light nav{background:var(--glass);}
 
+
+/* ── Tryb świąteczny (1.12–6.01, ☰ → Wygląd) ── */
+body.xmas{--accent:#f0b429;--accent-rgb:240,180,41;--accent2:#fcd34d;--accent-dim:rgba(240,180,41,0.16);--accent-soft:rgba(240,180,41,0.16);}
+body.xmas .amb-l{background:-webkit-radial-gradient(50% 50%,circle,rgba(220,38,38,0.13),transparent 70%);background:radial-gradient(circle,rgba(220,38,38,0.13),transparent 70%);}
+body.xmas .amb-m{background:-webkit-radial-gradient(50% 50%,circle,rgba(34,197,94,0.07),transparent 72%);background:radial-gradient(circle,rgba(34,197,94,0.07),transparent 72%);}
+#xflakes{display:none;position:absolute;top:0;left:0;right:0;bottom:0;}
+body.xmas #xflakes{display:block;}
+#xflakes svg{position:absolute;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;}
+body.light #xflakes svg{stroke:#94a3b8;}
+header{position:relative;}
+#xgar{display:none;position:absolute;top:0;left:0;right:0;height:22px;pointer-events:none;z-index:3;overflow:hidden;}
+body.xmas #xgar{display:block;}
+#xgar .w{fill:none;stroke:rgba(255,255,255,0.22);stroke-width:1.2;}
+body.light #xgar .w{stroke:rgba(15,23,42,0.25);}
+#xgar .cap{fill:rgba(255,255,255,0.3);}
+#xgar .b{fill:rgba(255,255,255,0.14);}
+body.light #xgar .b{fill:rgba(15,23,42,0.12);}
+#xgar.on .g1{fill:#ff5a5a;} #xgar.on .g2{fill:#ffd34d;} #xgar.on .g3{fill:#4ade80;} #xgar.on .g4{fill:#60a5fa;}
+#xgar.on .b{-webkit-animation:twinkle 2.4s steps(1,end) infinite;animation:twinkle 2.4s steps(1,end) infinite;}
+#xgar.on .g2{-webkit-animation-delay:.6s;animation-delay:.6s;} #xgar.on .g3{-webkit-animation-delay:1.2s;animation-delay:1.2s;} #xgar.on .g4{-webkit-animation-delay:1.8s;animation-delay:1.8s;}
+#xcd{display:none;position:absolute;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);margin-top:3px;font-size:15px;font-weight:600;letter-spacing:.02em;color:var(--accent);white-space:nowrap;pointer-events:none;}
+body.xmas #xcd{display:block;}
+#nc-xmas{display:none;margin-top:14px;font-size:20px;color:rgba(255,200,90,0.45);letter-spacing:.03em;}
+body.xmas #nc-xmas{display:block;}
+#nc-tico{display:none;margin-bottom:8px;}
+body.xmas #nc-tico{display:block;}
+#nc-tico polygon,#nc-tico rect,#nc-tico circle{fill:rgba(255,255,255,0.10);}
+#nc-tico.lit .t-tree{fill:rgba(46,160,90,0.55);} #nc-tico.lit .t-trunk{fill:rgba(140,90,50,0.55);} #nc-tico.lit .t-star{fill:rgba(255,200,80,0.75);}
+#nc-tico.lit .t-b1{fill:rgba(255,90,90,0.8);} #nc-tico.lit .t-b2{fill:rgba(255,211,77,0.8);} #nc-tico.lit .t-b3{fill:rgba(96,165,250,0.8);} #nc-tico.lit .t-b4{fill:rgba(255,122,217,0.8);}
+
 /* iOS 10 — bez backdrop-filter (wydajność) */
 body.legacy-safari .glass,body.legacy-safari .card,body.legacy-safari .wcard,body.legacy-safari .menu-btn,body.legacy-safari .hbtn,body.legacy-safari #upd-bar,body.legacy-safari #err-bar,body.legacy-safari nav,body.legacy-safari .statecard,body.legacy-safari .aqbars,body.legacy-safari #cs,body.legacy-safari #mot,body.legacy-safari .sp-detail-top,body.legacy-safari .sp-mini,body.legacy-safari .camcard .camlbl,body.legacy-safari #cfg .cbox{
   -webkit-backdrop-filter:none !important;
@@ -783,7 +813,7 @@ body.legacy-safari nav{background:var(--glass2);}
 </head>
 <body>
 
-<div id="amb"><div class="amb-l"></div><div class="amb-r"></div><div class="amb-m"></div></div>
+<div id="amb"><div class="amb-l"></div><div class="amb-r"></div><div class="amb-m"></div><div id="xflakes"></div></div>
 
 <!-- CONFIG -->
 <div id="cfg">
@@ -797,6 +827,7 @@ body.legacy-safari nav{background:var(--glass2);}
       <p class="cfg-block-h">Po bezruchu panel gaśnie (warstwa na ekranie; w aplikacji HA Panel także podświetlenie). Wybudzenie: dotyk lub ruch z czujnika HA. W nocy zamiast czerni — przygaszony zegar, ruch go nie rozjaśnia.</p>
       <div class="cf"><label>Czas bez ruchu (sek)</label><input type="number" id="cd" value="45" min="10" max="600"></div>
       <div class="cf"><label>Tryb nocny od / do (godz., puste = wył.)</label><div style="display:flex;display:-webkit-flex"><input type="number" id="cnf" min="0" max="23" placeholder="23" style="margin-right:8px"><input type="number" id="cnt" min="0" max="23" placeholder="6"></div></div>
+      <div class="cf"><label>Tryb świąteczny (girlanda, kolory, odliczanie)</label><select id="cxm" style="width:100%;padding:10px;border-radius:10px;background:var(--glass2);color:inherit;border:1px solid var(--glass-b);font-size:15px"><option value="auto">automatycznie 1.12 – 6.01</option><option value="1">zawsze włączony</option><option value="0">wyłączony</option></select></div>
       <div class="cf"><label>Czujnik ruchu (entity_id)</label><input type="text" id="cm" placeholder="binary_sensor.hobeian_zg_204z" value="binary_sensor.hobeian_zg_204z" autocorrect="off" autocapitalize="off"></div>
     </div>
     <div class="cf"><label>Spotify (entity_id)</label><input type="text" id="csp" placeholder="media_player.spotify" autocorrect="off" autocapitalize="off"></div>
@@ -853,6 +884,7 @@ body.legacy-safari nav{background:var(--glass2);}
 <!-- APP -->
 <div id="app" class="h">
   <header>
+    <div id="xgar"></div><div id="xcd"></div>
     <div class="hd-left">
       <button class="menu-btn" onclick="showConfig()" title="Ustawienia">☰</button>
       <div id="mot" title="ruch">◌ ruch</div>
@@ -1403,8 +1435,21 @@ body.legacy-safari nav{background:var(--glass2);}
 
 <div id="dim" onclick="wakeScreen(true)"><div id="diml">dotknij ekran · ruch rozjaśnia</div>
   <div id="nclock">
+    <svg id="nc-tico" viewBox="0 0 32 38" width="54" height="64" aria-hidden="true">
+                  <polygon class="t-star" points="16,0.5 17.6,4.2 21.5,4.4 18.5,6.9 19.5,10.7 16,8.6 12.5,10.7 13.5,6.9 10.5,4.4 14.4,4.2"/>
+                  <polygon class="t-tree" points="16,7 23,16 19.5,16 26,24.5 21.5,24.5 29,33 3,33 10.5,24.5 6,24.5 12.5,16 9,16"/>
+                  <rect class="t-trunk" x="13.5" y="33" width="5" height="4.5" rx="1"/>
+                  <circle class="t-b t-b1" cx="15" cy="13.5" r="1.6"/>
+                  <circle class="t-b t-b2" cx="12.5" cy="20.5" r="1.7"/>
+                  <circle class="t-b t-b3" cx="19.5" cy="19.5" r="1.7"/>
+                  <circle class="t-b t-b4" cx="16" cy="25" r="1.8"/>
+                  <circle class="t-b t-b1" cx="9.5" cy="29.5" r="1.8"/>
+                  <circle class="t-b t-b2" cx="22.5" cy="29" r="1.8"/>
+                  <circle class="t-b t-b3" cx="16.5" cy="30.5" r="1.6"/>
+                </svg>
     <div id="nc-time">--:--</div>
     <div id="nc-date"></div>
+    <div id="nc-xmas"></div>
     <div class="nc-row"><span>na zewnątrz <b id="nc-out">--</b>°</span><span>salon <b id="nc-in">--</b>°</span></div>
     <div class="nc-row"><span id="nc-furtka">furtka <b>--</b></span><span id="nc-auto">auto <b>--</b></span><span id="nc-tree" style="display:none">choinka <b>świeci</b></span></div>
   </div>
@@ -1417,7 +1462,7 @@ function sGet(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e
 function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}_st[k]=v;}
 
 // CONFIG
-var BUILD='11.13.45';
+var BUILD='11.13.46';
 var HA='',TOK='',DIM=45000;
 var updRemote='';
 var fetchBusy=false;
@@ -1447,7 +1492,7 @@ var SENS_PAULA_H='sensor.sypialnia_paula_paula_temperatura_wilgotnosc';
 var LIGHT_PAULA='light.paula_swiatlo_2';
 var SENS_POD_T='sensor.timmerflotte_temp_hmd_sensor_temperatura';
 var SENS_POD_H='sensor.timmerflotte_temp_hmd_sensor_wilgotnosc';
-var CFG_KEYS=['ha_url','ha_token','ha_dim','ha_motion','ha_spotify','ha_spotify_src','ha_ma_url','ha_ma_token','ha_ma_eid','ha_ma_player','ha_trash','ha_run','ha_tv','ha_bed1','ha_bed2','ha_bed1_lbl','ha_bed2_lbl','theme','accent','bg_level','ha_night_from','ha_night_to'];
+var CFG_KEYS=['ha_url','ha_token','ha_dim','ha_motion','ha_spotify','ha_spotify_src','ha_ma_url','ha_ma_token','ha_ma_eid','ha_ma_player','ha_trash','ha_run','ha_tv','ha_bed1','ha_bed2','ha_bed1_lbl','ha_bed2_lbl','theme','accent','bg_level','ha_night_from','ha_night_to','ha_xmas'];
 var POLL_IDS=['sensor.volvo_xc60_distance_to_empty_tank','sensor.volvo_xc60_fuel_amount','lock.volvo_xc60_lock','device_tracker.volvo_xc60_location','sensor.volvo_xc60_odometer','sensor.volvo_xc60_time_to_service','binary_sensor.volvo_xc60_washer_fluid','binary_sensor.volvo_xc60_door_front_left','binary_sensor.volvo_xc60_door_front_right','binary_sensor.volvo_xc60_door_rear_left','binary_sensor.volvo_xc60_door_rear_right','binary_sensor.volvo_xc60_tailgate','binary_sensor.volvo_xc60_hood','binary_sensor.volvo_xc60_window_front_left','binary_sensor.volvo_xc60_window_front_right','binary_sensor.volvo_xc60_window_rear_left','binary_sensor.volvo_xc60_window_rear_right','binary_sensor.volvo_xc60_sunroof','binary_sensor.volvo_xc60_tank_lid','binary_sensor.lodowka_freezer_door','binary_sensor.lodowka_fridge_door','button.k1c_creality_pause_print','button.k1c_creality_resume_print','button.k1c_creality_stop_print','calendar.zeromiekiszon_treningi_marcin','camera.front','camera.tyl','light.lazienka_gora_swiatlo_swiatlo','light.lazienka_gora_swiatlo_swiatlo_2','light.lazienka_gora_swiatlo_swiatlo_3','light.led_kuchnia','light.led_kuchnia_i','light.led_salon_okno','light.led_tv_2','light.paula_swiatlo_2','light.swiatlo_garderoba_swiatlo','light.swiatlo_garderoba_swiatlo_2','light.swiatlo_garderoba_swiatlo_3','light.swiatlo_kuchnia_swiatlo_2','light.swiatlo_kuchnia_swiatlo_3','light.swiatlo_lazienka_swiatlo','light.swiatlo_lazienka_swiatlo_2','light.swiatlo_lazienka_swiatlo_3','light.swiatlo_salon_swiatlo','light.swiatlo_salon_swiatlo_2','light.swiatlo_salon_swiatlo_3','light.swiatlo_sypialnia_swiatlo','light.wiatrolap_gorne_swiatlo','light.wiatrolap_gorne_swiatlo_2','sensor.k1c_creality_bed_temperature','sensor.k1c_creality_current_object','sensor.k1c_creality_nozzle_temperature','sensor.k1c_creality_position_x','sensor.k1c_creality_position_y','sensor.k1c_creality_print_job_time','sensor.k1c_creality_print_progress','sensor.k1c_creality_print_status','sensor.k1c_creality_print_time_left','sensor.k1c_creality_total_layers','sensor.k1c_creality_working_layer','sensor.lodowka_freezer_temperature','sensor.lodowka_fridge_temperature','sensor.lodowka_moc','sensor.parcel_locker_wol02bapp_cisnienie','sensor.parcel_locker_wol02bapp_norma_pm_10','sensor.parcel_locker_wol02bapp_norma_pm_2_5','sensor.parcel_locker_wol02bapp_pm_10','sensor.parcel_locker_wol02bapp_pm_2_5','sensor.parcel_locker_wol02bapp_polish_air_quality_index','sensor.parcel_locker_wol02bapp_temperatura','sensor.parcel_locker_wol02bapp_wilgotnosc','sensor.pralka_current_status','sensor.swiatlo_kuchnia_temperatura_urzadzenia','sensor.szuszarka_current_status','sensor.temperatura_garderoba_temperatura','sensor.temperatura_garderoba_wilgotnosc','sensor.termometr_lazienka_bateria','sensor.termometr_lazienka_temperatura','sensor.termometr_lazienka_wilgotnosc','sensor.termometr_ogrod_cisnienie','sensor.termometr_ogrod_temperatura','sensor.termometr_ogrod_wilgotnosc','sensor.salon_termometr_salon_cisnienie','sensor.salon_termometr_salon_temperatura','sensor.salon_termometr_salon_wilgotnosc','sensor.termometr_sypialnia_cisnienie','sensor.termometr_sypialnia_temperatura','sensor.termometr_sypialnia_wilgotnosc','sensor.timmerflotte_temp_hmd_sensor_temperatura','sensor.sypialnia_paula_paula_temperatura_temperatura','sensor.timmerflotte_temp_hmd_sensor_wilgotnosc','sensor.sypialnia_paula_paula_temperatura_wilgotnosc','sensor.zamel_mew_01_energia_pobrana','sensor.zamel_mew_01_moc_l1','sensor.zamel_mew_01_moc_l2','sensor.zamel_mew_01_moc_l3','sensor.zamel_mew_01_napiecie_l1','sensor.zamel_mew_01_napiecie_l2','sensor.zamel_mew_01_napiecie_l3','sensor.sensor_52067_pm10','sensor.sensor_52067_pm2_5','sun.sun','switch.s1e_poddasze_reflektor','switch.s1e_poddasze_srodkowy','switch.s1e_poddasze_prawy','switch.furtka','switch.szafa_wiatrolap','switch.smart_switch_b78c','switch.ekspres_socket_2','camera.front_2','camera.tyl_2','weather.forecast_dom'];
 
 function rebuildPollFilter(){
@@ -1550,6 +1595,7 @@ function prefillConfigFields(){
   var cd=document.getElementById('cd'); if(cd) cd.value=DIM?DIM/1000:45;
   var cnf=document.getElementById('cnf'), cnt=document.getElementById('cnt');
   if(cnf) cnf.value=NIGHT_FROM<0?'':NIGHT_FROM; if(cnt) cnt.value=NIGHT_TO<0?'':NIGHT_TO;
+  var cxm=document.getElementById('cxm'); if(cxm) cxm.value=sGet('ha_xmas')||'auto';
   var cm=document.getElementById('cm'); if(cm) cm.value=MOTION||'';
   var csp=document.getElementById('csp'); if(csp) csp.value=SP_EID||'';
   var css=document.getElementById('css'); if(css) css.value=SP_SOURCE||'';
@@ -1603,6 +1649,7 @@ function saveConfig(){
   var nf=document.getElementById('cnf').value.trim(), nt=document.getElementById('cnt').value.trim();
   sSet('ha_night_from',nf===''?'-1':nf); sSet('ha_night_to',nt===''?'-1':nt);
   loadNightCfg();
+  var xm=document.getElementById('cxm'); if(xm){ sSet('ha_xmas',xm.value); xmasTick(true); }
   if(mo){ sSet('ha_motion',mo); MOTION=mo; }
   else { try{localStorage.removeItem('ha_motion');}catch(e){} delete _st.ha_motion; MOTION='binary_sensor.hobeian_zg_204z'; }
   if(sp){ sSet('ha_spotify',sp); SP_EID=sp; }
@@ -2960,10 +3007,73 @@ function tLight(eid,cid,sid){
 
 // CHOINKA (gniazdko switch.ekspres_socket_2) — kafel obok lodówki
 var TREE_EID='switch.ekspres_socket_2';
+
+// ── Tryb świąteczny: girlanda nad nagłówkiem (świeci, gdy choinka włączona), złote akcenty,
+// odliczanie do Wigilii / Sylwestra, choinka na nocnym zegarze. Wszystko statyczne poza skokowym miganiem.
+var xmasOn=null, xmasW=0;
+function xmasActive(){
+  var m=sGet('ha_xmas')||'auto';
+  if(m==='0') return false;
+  if(m==='1') return true;
+  var n=new Date(), mo=n.getMonth(), d=n.getDate();
+  return mo===11||(mo===0&&d<=6);
+}
+function xmasText(){
+  var n=new Date(), y=n.getFullYear(), mo=n.getMonth(), d=n.getDate(), k;
+  function dni(x){ return x===1?'1 dzień':x+' dni'; }
+  function left(m,dd){ var t=new Date(y,m,dd); var a=new Date(y,mo,d); return Math.round((t-a)/86400000); }
+  if(mo===11&&d<24){ k=left(11,24); return k===1?'\ud83c\udf84 Jutro Wigilia!':'\ud83c\udf84 Do Wigilii: '+dni(k); }
+  if(mo===11&&d<=26) return '\ud83c\udf84 Wesołych Świąt!';
+  if(mo===11&&d<31){ k=left(11,31); return '\ud83c\udf86 Do Sylwestra: '+dni(k); }
+  if(mo===11&&d===31) return '\ud83c\udf86 Dziś Sylwester!';
+  if(mo===0&&d<=6) return '\u2728 Szczęśliwego '+y+'!';
+  return '';
+}
+function xmasGarland(){
+  var g=document.getElementById('xgar'); if(!g) return;
+  var w=g.clientWidth||window.innerWidth; if(w===xmasW&&g.firstChild) return; xmasW=w;
+  var seg=96, n=Math.ceil(w/seg), i, j, x0, path='', bulbs='', caps='';
+  for(i=0;i<n;i++){
+    x0=i*seg; path+=(i?'':'M0,3 ')+'Q'+(x0+seg/2)+',15 '+(x0+seg)+',3 ';
+    caps+='<circle class="cap" cx="'+x0+'" cy="3" r="1.6"/>';
+    for(j=1;j<=3;j++){ var t=j/4, bx=x0+seg*t, by=3+24*t*(1-t); bulbs+='<rect class="cap" x="'+(bx-1.5)+'" y="'+(by-0.5)+'" width="3" height="2.5"/><ellipse class="b g'+(((i*3+j)%4)+1)+'" cx="'+bx+'" cy="'+(by+5.5)+'" rx="2.9" ry="4"/>'; }
+  }
+  g.innerHTML='<svg width="'+w+'" height="22" viewBox="0 0 '+w+' 22"><path class="w" d="'+path+'"/>'+caps+bulbs+'</svg>';
+}
+function xmasFlakes(){
+  var f=document.getElementById('xflakes'); if(!f||f.firstChild) return;
+  var P=[[6,9],[88,14],[30,52],[72,64],[12,86],[94,90],[52,30],[40,94],[80,40],[20,28]], h='', i, sz, op;
+  for(i=0;i<P.length;i++){
+    sz=18+((i*13)%26); op=(0.05+((i*7)%6)/100).toFixed(2);
+    h+='<svg viewBox="-10 -10 20 20" width="'+sz+'" height="'+sz+'" style="left:'+P[i][0]+'%;top:'+P[i][1]+'%;opacity:'+op+'"><path d="M0-9V9M-7.8-4.5L7.8,4.5M-7.8,4.5L7.8-4.5M0-6l-2-2M0-6l2-2M0,6l-2,2M0,6l2,2"/></svg>';
+  }
+  f.innerHTML=h;
+}
+function uXmas(){
+  if(!xmasOn) return;
+  var on=st(TREE_EID)==='on', g=document.getElementById('xgar'), ti=document.getElementById('nc-tico');
+  if(g) setCls(g,on?'on':'');
+  if(ti) ti.setAttribute('class',on?'lit':'');
+}
+function xmasTick(force){
+  var a=xmasActive();
+  if(a!==xmasOn||force){
+    xmasOn=a;
+    var c=document.body.className.replace(/\s*\bxmas\b/g,'');
+    document.body.className=a?(c+' xmas').replace(/^\s+/,''):c;
+    if(a){ xmasW=0; xmasGarland(); xmasFlakes(); }
+  }
+  if(!a) return;
+  var t=xmasText();
+  tx('xcd',t); tx('nc-xmas',t);
+  uXmas();
+}
+window.addEventListener('resize',function(){ if(xmasOn) setTimeout(xmasGarland,300); });
 function uTree(){
   var s=st(TREE_EID), c=document.getElementById('rc-choinka');
   if(c) setCls(c,'rcell glass rcell-tree'+(s==='on'?' lit':''));
   tx('ss-choinka',s==='on'?'świeci':(s==='off'?'zgaszona':'--'));
+  uXmas();
 }
 function tTree(){
   var on=(E[TREE_EID]&&E[TREE_EID].state==='on');
@@ -4992,7 +5102,7 @@ function maybeNightlyReload(){
 function startApp(){
   if(appStarted) return;
   appStarted=true;
-  tick(); setInterval(function(){ tick(); nightTick(); },30000);
+  tick(); xmasTick(); setInterval(function(){ tick(); nightTick(); xmasTick(); },30000);
   loadEntitiesJson(function(){
     fetch15(); setInterval(fetch15,15000); wsStart();
     maLoadCfgEntry();
