@@ -2,6 +2,14 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [11.13.44] — 2026-12-19
+
+### Na żywo
+- **Stałe połączenie z Home Assistantem (WebSocket, `subscribe_entities`).** HA sam wysyła zmiany tylko tych ~120 encji, których używa panel. Furtka, światła, choinka, temperatury i ruch zmieniają się na ekranie od razu, zamiast nawet 15 s później. Gdy nic się nie dzieje, iPad nic nie pobiera.
+- Odpytywanie co 15 s i czujnika ruchu co 2,5 s działa teraz tylko jako zapas: gdy połączenie padnie (wznawiane co 5 s… 60 s) albo przeglądarka go nie obsługuje. Przy połączeniu na żywo pełne odświeżenie co 5 min.
+- Ekran przerysowuje się najwyżej co 1,5 s, bo liczniki mocy zmieniają się co sekundę. Przy wygaszonym ekranie nic się nie rysuje (w nocy tylko zegar).
+- Działa w aplikacji HA Panel i w Safari, bez ponownej instalacji aplikacji.
+
 ## [11.13.43] — 2026-12-19
 
 ### Szybciej
