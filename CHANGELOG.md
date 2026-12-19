@@ -2,6 +2,14 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [11.13.45] — 2026-12-19 (wymaga aplikacji HA Panel 1.1)
+
+### Kamery natywnie
+- **Aplikacja HA Panel 1.1: podgląd kamery na żywo na pełnym ekranie, wyświetlany natywnie.** Strumień z HA dekoduje system w tle, od razu w rozmiarze ekranu, i pokazuje zawsze najnowszą klatkę. Przeglądarka nie zapycha się przy tym MJPEG-iem, a panel pod spodem przestaje pobierać migawki.
+  - W aplikacji stuknięcie w kafel kamery na stronie głównej albo w kamerę w zakładce Kamery otwiera podgląd. Stuknięcie zamyka, przesunięcie w bok przełącza Front ↔ Tył. Podgląd sam zamyka się po 10 min.
+  - Gdy obraz stanie, aplikacja łączy się ponownie z nowym tokenem kamery. Ekran nie gaśnie, dopóki podgląd jest otwarty.
+- W Safari i w starej aplikacji 1.0 bez zmian: kafel otwiera zakładkę Kamery, a stuknięcie przełącza migawki na MJPEG.
+
 ## [11.13.44] — 2026-12-19
 
 ### Na żywo
