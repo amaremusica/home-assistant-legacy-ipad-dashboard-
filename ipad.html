@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<!-- build: v11.13.41 -->
+<!-- build: v11.13.42 -->
 <title>Dom</title>
 <style>
 :root {
@@ -726,6 +726,18 @@ body.light .volbw{background:rgba(15,23,42,0.08);}
 #dim{position:fixed;top:0;left:0;right:0;bottom:0;z-index:500;background:#000;opacity:0;pointer-events:none;-webkit-transition:opacity 1.4s ease;transition:opacity 1.4s ease;}
 #dim.on{opacity:1;pointer-events:auto;}
 #dim.on.night{opacity:1;}
+/* Tryb nocny — zegar na wygaszonym ekranie (podświetlenie na minimum w aplikacji HA Panel) */
+#nclock{display:none;position:absolute;top:0;left:0;right:0;bottom:0;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;color:rgba(255,255,255,0.4);text-align:center;}
+#dim.nclock #nclock{display:-webkit-flex;display:flex;}
+#dim.nclock #diml{display:none;}
+#nc-time{font-size:168px;font-weight:200;line-height:1;letter-spacing:-0.03em;color:rgba(255,255,255,0.46);}
+#nc-date{font-size:22px;margin-top:6px;color:rgba(255,255,255,0.28);letter-spacing:.04em;}
+.nc-row{display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;margin-top:34px;font-size:22px;}
+.nc-row+.nc-row{margin-top:16px;font-size:18px;}
+.nc-row>span+span{margin-left:44px;}
+.nc-row b{font-weight:400;color:rgba(255,255,255,0.55);}
+.nc-row .warn,.nc-row .warn b{color:rgba(248,113,113,0.75);}
+.nc-row .lit,.nc-row .lit b{color:rgba(255,200,90,0.6);}
 #diml{position:absolute;bottom:48px;left:0;right:0;text-align:center;color:rgba(255,255,255,0.22);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;}
 #app.scr-dim{opacity:0.06;-webkit-filter:brightness(0.35);filter:brightness(0.35);-webkit-transition:opacity 1.2s ease,-webkit-filter 1.2s ease;transition:opacity 1.2s ease,filter 1.2s ease;}
 #cs{font-size:10px;padding:5px 11px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-b);color:var(--dim);-webkit-flex-shrink:0;flex-shrink:0;white-space:nowrap;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);}
@@ -781,8 +793,9 @@ body.legacy-safari nav{background:var(--glass2);}
     <div class="cf"><label>Access Token</label><input type="password" id="ct" placeholder="eyJ0eXAi..." autocomplete="off"><div id="cts" class="csaved">✓ Token zapisany</div></div>
     <div class="cfg-block">
       <div class="cfg-block-t">Ściemnianie ekranu</div>
-      <p class="cfg-block-h">Po bezruchu panel gaśnie (warstwa na ekranie). Wybudzenie: dotyk lub ruch z czujnika HA.</p>
+      <p class="cfg-block-h">Po bezruchu panel gaśnie (warstwa na ekranie; w aplikacji HA Panel także podświetlenie). Wybudzenie: dotyk lub ruch z czujnika HA. W nocy zamiast czerni — przygaszony zegar, ruch go nie rozjaśnia.</p>
       <div class="cf"><label>Czas bez ruchu (sek)</label><input type="number" id="cd" value="45" min="10" max="600"></div>
+      <div class="cf"><label>Tryb nocny od / do (godz., puste = wył.)</label><div style="display:flex;display:-webkit-flex"><input type="number" id="cnf" min="0" max="23" placeholder="23" style="margin-right:8px"><input type="number" id="cnt" min="0" max="23" placeholder="6"></div></div>
       <div class="cf"><label>Czujnik ruchu (entity_id)</label><input type="text" id="cm" placeholder="binary_sensor.hobeian_zg_204z" value="binary_sensor.hobeian_zg_204z" autocorrect="off" autocapitalize="off"></div>
     </div>
     <div class="cf"><label>Spotify (entity_id)</label><input type="text" id="csp" placeholder="media_player.spotify" autocorrect="off" autocapitalize="off"></div>
@@ -1387,7 +1400,14 @@ body.legacy-safari nav{background:var(--glass2);}
   </div>
 </div>
 
-<div id="dim" onclick="wakeScreen(true)"><div id="diml">dotknij ekran · ruch rozjaśnia</div></div>
+<div id="dim" onclick="wakeScreen(true)"><div id="diml">dotknij ekran · ruch rozjaśnia</div>
+  <div id="nclock">
+    <div id="nc-time">--:--</div>
+    <div id="nc-date"></div>
+    <div class="nc-row"><span>na zewnątrz <b id="nc-out">--</b>°</span><span>salon <b id="nc-in">--</b>°</span></div>
+    <div class="nc-row"><span id="nc-furtka">furtka <b>--</b></span><span id="nc-auto">auto <b>--</b></span><span id="nc-tree" style="display:none">choinka <b>świeci</b></span></div>
+  </div>
+</div>
 
 <script>
 // STORAGE
@@ -1396,7 +1416,7 @@ function sGet(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e
 function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}_st[k]=v;}
 
 // CONFIG
-var BUILD='11.13.41';
+var BUILD='11.13.42';
 var HA='',TOK='',DIM=45000;
 var updRemote='';
 var fetchBusy=false;
@@ -1426,7 +1446,7 @@ var SENS_PAULA_H='sensor.sypialnia_paula_paula_temperatura_wilgotnosc';
 var LIGHT_PAULA='light.paula_swiatlo_2';
 var SENS_POD_T='sensor.timmerflotte_temp_hmd_sensor_temperatura';
 var SENS_POD_H='sensor.timmerflotte_temp_hmd_sensor_wilgotnosc';
-var CFG_KEYS=['ha_url','ha_token','ha_dim','ha_motion','ha_spotify','ha_spotify_src','ha_ma_url','ha_ma_token','ha_ma_eid','ha_ma_player','ha_trash','ha_run','ha_tv','ha_bed1','ha_bed2','ha_bed1_lbl','ha_bed2_lbl','theme','accent','bg_level'];
+var CFG_KEYS=['ha_url','ha_token','ha_dim','ha_motion','ha_spotify','ha_spotify_src','ha_ma_url','ha_ma_token','ha_ma_eid','ha_ma_player','ha_trash','ha_run','ha_tv','ha_bed1','ha_bed2','ha_bed1_lbl','ha_bed2_lbl','theme','accent','bg_level','ha_night_from','ha_night_to'];
 var POLL_IDS=['sensor.volvo_xc60_distance_to_empty_tank','sensor.volvo_xc60_fuel_amount','lock.volvo_xc60_lock','device_tracker.volvo_xc60_location','sensor.volvo_xc60_odometer','sensor.volvo_xc60_time_to_service','binary_sensor.volvo_xc60_washer_fluid','binary_sensor.volvo_xc60_door_front_left','binary_sensor.volvo_xc60_door_front_right','binary_sensor.volvo_xc60_door_rear_left','binary_sensor.volvo_xc60_door_rear_right','binary_sensor.volvo_xc60_tailgate','binary_sensor.volvo_xc60_hood','binary_sensor.volvo_xc60_window_front_left','binary_sensor.volvo_xc60_window_front_right','binary_sensor.volvo_xc60_window_rear_left','binary_sensor.volvo_xc60_window_rear_right','binary_sensor.volvo_xc60_sunroof','binary_sensor.volvo_xc60_tank_lid','binary_sensor.lodowka_freezer_door','binary_sensor.lodowka_fridge_door','button.k1c_creality_pause_print','button.k1c_creality_resume_print','button.k1c_creality_stop_print','calendar.zeromiekiszon_treningi_marcin','camera.front','camera.tyl','light.lazienka_gora_swiatlo_swiatlo','light.lazienka_gora_swiatlo_swiatlo_2','light.lazienka_gora_swiatlo_swiatlo_3','light.led_kuchnia','light.led_kuchnia_i','light.led_salon_okno','light.led_tv_2','light.paula_swiatlo_2','light.swiatlo_garderoba_swiatlo','light.swiatlo_garderoba_swiatlo_2','light.swiatlo_garderoba_swiatlo_3','light.swiatlo_kuchnia_swiatlo_2','light.swiatlo_kuchnia_swiatlo_3','light.swiatlo_lazienka_swiatlo','light.swiatlo_lazienka_swiatlo_2','light.swiatlo_lazienka_swiatlo_3','light.swiatlo_salon_swiatlo','light.swiatlo_salon_swiatlo_2','light.swiatlo_salon_swiatlo_3','light.swiatlo_sypialnia_swiatlo','light.wiatrolap_gorne_swiatlo','light.wiatrolap_gorne_swiatlo_2','sensor.k1c_creality_bed_temperature','sensor.k1c_creality_current_object','sensor.k1c_creality_nozzle_temperature','sensor.k1c_creality_position_x','sensor.k1c_creality_position_y','sensor.k1c_creality_print_job_time','sensor.k1c_creality_print_progress','sensor.k1c_creality_print_status','sensor.k1c_creality_print_time_left','sensor.k1c_creality_total_layers','sensor.k1c_creality_working_layer','sensor.lodowka_freezer_temperature','sensor.lodowka_fridge_temperature','sensor.lodowka_moc','sensor.parcel_locker_wol02bapp_cisnienie','sensor.parcel_locker_wol02bapp_norma_pm_10','sensor.parcel_locker_wol02bapp_norma_pm_2_5','sensor.parcel_locker_wol02bapp_pm_10','sensor.parcel_locker_wol02bapp_pm_2_5','sensor.parcel_locker_wol02bapp_polish_air_quality_index','sensor.parcel_locker_wol02bapp_temperatura','sensor.parcel_locker_wol02bapp_wilgotnosc','sensor.pralka_current_status','sensor.swiatlo_kuchnia_temperatura_urzadzenia','sensor.szuszarka_current_status','sensor.temperatura_garderoba_temperatura','sensor.temperatura_garderoba_wilgotnosc','sensor.termometr_lazienka_bateria','sensor.termometr_lazienka_temperatura','sensor.termometr_lazienka_wilgotnosc','sensor.termometr_ogrod_cisnienie','sensor.termometr_ogrod_temperatura','sensor.termometr_ogrod_wilgotnosc','sensor.salon_termometr_salon_cisnienie','sensor.salon_termometr_salon_temperatura','sensor.salon_termometr_salon_wilgotnosc','sensor.termometr_sypialnia_cisnienie','sensor.termometr_sypialnia_temperatura','sensor.termometr_sypialnia_wilgotnosc','sensor.timmerflotte_temp_hmd_sensor_temperatura','sensor.sypialnia_paula_paula_temperatura_temperatura','sensor.timmerflotte_temp_hmd_sensor_wilgotnosc','sensor.sypialnia_paula_paula_temperatura_wilgotnosc','sensor.zamel_mew_01_energia_pobrana','sensor.zamel_mew_01_moc_l1','sensor.zamel_mew_01_moc_l2','sensor.zamel_mew_01_moc_l3','sensor.zamel_mew_01_napiecie_l1','sensor.zamel_mew_01_napiecie_l2','sensor.zamel_mew_01_napiecie_l3','sensor.sensor_52067_pm10','sensor.sensor_52067_pm2_5','sun.sun','switch.s1e_poddasze_reflektor','switch.s1e_poddasze_srodkowy','switch.s1e_poddasze_prawy','switch.furtka','switch.szafa_wiatrolap','switch.smart_switch_b78c','switch.ekspres_socket_2','camera.front_2','camera.tyl_2','weather.forecast_dom'];
 
 function rebuildPollFilter(){
@@ -1523,6 +1543,8 @@ function applyEntLabels(){
 function prefillConfigFields(){
   var u=document.getElementById('cu'); if(u) u.value=HA||u.value||'';
   var cd=document.getElementById('cd'); if(cd) cd.value=DIM?DIM/1000:45;
+  var cnf=document.getElementById('cnf'), cnt=document.getElementById('cnt');
+  if(cnf) cnf.value=NIGHT_FROM<0?'':NIGHT_FROM; if(cnt) cnt.value=NIGHT_TO<0?'':NIGHT_TO;
   var cm=document.getElementById('cm'); if(cm) cm.value=MOTION||'';
   var csp=document.getElementById('csp'); if(csp) csp.value=SP_EID||'';
   var css=document.getElementById('css'); if(css) css.value=SP_SOURCE||'';
@@ -1545,6 +1567,7 @@ function loadConfig(){
   HA=sGet('ha_url')||'';
   TOK=sGet('ha_token')||'';
   var d=sGet('ha_dim'); if(d) DIM=parseInt(d,10)*1000;
+  loadNightCfg();
   rebuildPollFilter();
   if(HA&&TOK){document.getElementById('cfg').className='h';document.getElementById('app').className='';startApp();}
   else{
@@ -1572,6 +1595,9 @@ function saveConfig(){
   if(!u){alert('Podaj adres HA.');return;}
   var tok=t||TOK; if(!tok){alert('Podaj token.');return;}
   sSet('ha_url',u); sSet('ha_token',tok); sSet('ha_dim',d);
+  var nf=document.getElementById('cnf').value.trim(), nt=document.getElementById('cnt').value.trim();
+  sSet('ha_night_from',nf===''?'-1':nf); sSet('ha_night_to',nt===''?'-1':nt);
+  loadNightCfg();
   if(mo){ sSet('ha_motion',mo); MOTION=mo; }
   else { try{localStorage.removeItem('ha_motion');}catch(e){} delete _st.ha_motion; MOTION='binary_sensor.hobeian_zg_204z'; }
   if(sp){ sSet('ha_spotify',sp); SP_EID=sp; }
@@ -4290,6 +4316,8 @@ function confirmEntity(eid,cb){
 // FETCH
 function fetch15(){
   if(fetchBusy||!HA||!TOK) return;
+  if(dimmed&&nightNow()&&Date.now()-lastFetchT<60000) return; // noc: co minutę wystarczy
+  lastFetchT=Date.now();
   if(!pollFilter) rebuildPollFilter();
   fetchBusy=true;
   haGet('states?filter_entity_id='+encodeURIComponent(pollFilter),function(err,data){
@@ -4304,7 +4332,7 @@ function fetch15(){
     setC(true);
     for(var i=0;i<data.length;i++) E[data[i].entity_id]=data[i];
     // Ekran wygaszony (czarna nakładka) → nie rysuj; pełne upd() po wybudzeniu
-    if(dimmed){ updPending=true; handleMotion(st(MOTION)); }
+    if(dimmed){ updPending=true; handleMotion(st(MOTION)); if(nightNow()) updNight(); }
     else{ updPending=false; upd(); }
     if(!dimmed) camEnsureViews();
   });
@@ -4669,8 +4697,57 @@ function handleMotion(state){
   if(state==='unavailable'||state==='unknown') return;
   if(state===lastMotionState) return;
   lastMotionState=state;
+  if(dimmed&&nightNow()) return; // noc: ruch nie rozjaśnia — zegar już widać
   if(isMotionActive(state)) wakeScreen(false);
   else armDimTimer();
+}
+
+// TRYB NOCNY + JASNOŚĆ
+// Noc (domyślnie 23–6): wygaszony ekran pokazuje przygaszony zegar zamiast czerni, ruch go nie rozjaśnia,
+// odpytywanie HA rzadziej. Aplikacja HA Panel (window.HAPanelNative) steruje prawdziwym podświetleniem.
+var NIGHT_FROM=23, NIGHT_TO=6;
+var BRIGHT_DIM=0, BRIGHT_NIGHT_AWAKE=0.35;
+var curBright=null, lastMotionPoll=0, lastFetchT=0;
+function loadNightCfg(){
+  var f=sGet('ha_night_from'), t=sGet('ha_night_to');
+  NIGHT_FROM=(f===null)?23:parseInt(f,10); NIGHT_TO=(t===null)?6:parseInt(t,10);
+  if(isNaN(NIGHT_FROM)||NIGHT_FROM>23) NIGHT_FROM=-1;
+  if(isNaN(NIGHT_TO)||NIGHT_TO>23) NIGHT_TO=-1;
+}
+function nightNow(){
+  if(NIGHT_FROM<0||NIGHT_TO<0||NIGHT_FROM===NIGHT_TO) return false;
+  var h=new Date().getHours();
+  return NIGHT_FROM>NIGHT_TO?(h>=NIGHT_FROM||h<NIGHT_TO):(h>=NIGHT_FROM&&h<NIGHT_TO);
+}
+function nativeBright(v){
+  try{ if(window.HAPanelNative&&window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.hapanel) webkit.messageHandlers.hapanel.postMessage({brightness:v}); }catch(e){}
+}
+function applyBright(){
+  var v=dimmed?BRIGHT_DIM:(nightNow()?BRIGHT_NIGHT_AWAKE:'restore');
+  if(v===curBright) return;
+  curBright=v; nativeBright(v);
+}
+window.haPanelResume=function(){ curBright=null; applyBright(); };
+function dimCls(){ return nightNow()?'on nclock':'on'; }
+function updNight(){
+  var n=new Date(), h=n.getHours(), m=n.getMinutes();
+  tx('nc-time',h+':'+(m<10?'0':'')+m);
+  tx('nc-date',DNI[n.getDay()]+', '+n.getDate()+' '+MIES[n.getMonth()]);
+  tx('nc-out',fmt1(st('sensor.termometr_ogrod_temperatura')));
+  tx('nc-in',fmt1(st('sensor.salon_termometr_salon_temperatura')));
+  var fu=st('switch.furtka'), lk=st(VO.lock), tr=st(TREE_EID);
+  var ef=document.getElementById('nc-furtka'), ea=document.getElementById('nc-auto'), et=document.getElementById('nc-tree');
+  if(ef){ setCls(ef,fu==='on'?'warn':''); setTxt(ef.lastChild,fu==='on'?'otwarta':(fu==='off'?'zamknięta':'--')); }
+  if(ea){ setCls(ea,lk==='unlocked'?'warn':''); setTxt(ea.lastChild,lk==='unlocked'?'otwarte':(lk==='locked'?'zamknięte':'--')); }
+  if(et){ et.style.display=(tr==='on')?'':'none'; setCls(et,'lit'); }
+  // Lekkie przesunięcie zegara co pół minuty — nic nie stoi godzinami w jednym miejscu
+  var nc=document.getElementById('nclock');
+  if(nc){ var t='translate('+Math.round(Math.random()*40-20)+'px,'+Math.round(Math.random()*30-15)+'px)'; nc.style.webkitTransform=t; nc.style.transform=t; }
+}
+function nightTick(){
+  var d=document.getElementById('dim');
+  if(dimmed&&d){ var want=dimCls(); if(d.className!==want) d.className=want; if(want!=='on') updNight(); }
+  applyBright();
 }
 
 function setDim(on){
@@ -4678,11 +4755,11 @@ function setDim(on){
   var app=document.getElementById('app');
   if(!d) return;
   if(on&&!dimmed){
-    var night=E[SUN]&&E[SUN].state==='below_horizon';
-    d.className=night?'on night':'on';
+    d.className=dimCls();
     if(app) app.className='scr-dim';
     dimmed=true;
     camPauseAll();
+    if(nightNow()) updNight();
   } else if(!on&&dimmed){
     d.className='';
     if(app) app.className='';
@@ -4690,9 +4767,12 @@ function setDim(on){
     if(updPending){ updPending=false; upd(); }
     refreshCameras(true);
   }
+  applyBright();
 }
 
 function pollMotion(){
+  if(dimmed&&nightNow()){ if(Date.now()-lastMotionPoll<30000) return; }
+  lastMotionPoll=Date.now();
   haGet('states/'+encodeURIComponent(MOTION),function(err,data){
     if(err||!data){
       updateMotionUI('unavailable');
@@ -4807,7 +4887,7 @@ function maybeNightlyReload(){
 function startApp(){
   if(appStarted) return;
   appStarted=true;
-  tick(); setInterval(tick,30000);
+  tick(); setInterval(function(){ tick(); nightTick(); },30000);
   loadEntitiesJson(function(){
     fetch15(); setInterval(fetch15,15000);
     maLoadCfgEntry();

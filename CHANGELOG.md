@@ -2,6 +2,12 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [11.13.42] — 2026-12-19
+
+### Dodane
+- **Tryb nocny** (domyślnie 23:00–6:00, ustawienie w ☰ → Ściemnianie, puste = wyłączony). Wygaszony ekran pokazuje zamiast czerni przygaszony duży zegar z datą, temperaturą na zewnątrz i w salonie, stanem furtki i auta (na czerwono, gdy otwarte) oraz przypomnieniem, gdy choinka świeci. Ruch w nocy nie rozjaśnia panelu, tylko dotyk. HA odpytywany co minutę zamiast co 15 s, czujnik ruchu co 30 s zamiast 2,5 s, kamery wstrzymane. Zegar co pół minuty lekko się przesuwa.
+- **Prawdziwe przyciemnianie podświetlenia w aplikacji HA Panel** — przy wygaszeniu jasność spada na minimum, po dotknięciu wraca do Twojej (w nocy do 35%). W Safari (ikona na ekranie początkowym) zostaje sama czarna warstwa, jak dotąd.
+
 ## [11.13.41] — 2026-12-19
 
 ### Zmienione
