@@ -1,0 +1,8 @@
+# SDK pobierane przez build.sh, wynik budowania
+.sdk/
+build/
+# prywatne: klucze lokalnego CA, UDID, raporty awarii
+ota/certs/
+ota/udid.txt
+ota/crash-*.txt
+*.mobileprovision

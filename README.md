@@ -30,6 +30,10 @@ Lekki pulpit Home Assistant dla **iPad 4 (iOS 10.3.3)** — czysty **HTML5, CSS3
 4. ☰ → URL HA + Long-Lived Access Token → **Połącz**.
 5. Safari → **Dodaj do ekranu początkowego**.
 
+### Aplikacja na iPada (opcjonalnie)
+
+Zamiast ikony z Safari możesz zainstalować natywną aplikację **HA Panel** z [`ios-app/`](ios-app/). Działa na pełnym ekranie, sama wznawia połączenie i naprawdę przyciemnia podświetlenie. Do instalacji potrzebujesz płatnego konta Apple Developer i Maca z Xcode. Kabel nie jest potrzebny, bo jest instalator przez Wi-Fi. Szczegóły w [`ios-app/README.md`](ios-app/README.md).
+
 ### Auto-aktualizacja (Git → HA → iPad)
 
 ```bash

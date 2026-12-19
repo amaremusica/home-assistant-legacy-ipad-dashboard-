@@ -2,6 +2,17 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [Aplikacja iOS 1.0] — 2026-12-19
+
+### Dodane
+- **Natywna aplikacja HA Panel** w [`ios-app/`](ios-app/) — pełnoekranowy WKWebView z panelem dla iPada 4 (iOS 10, armv7). Ekran nie gaśnie, nie ma paska Safari, strona sama się przeładowuje po zerwaniu połączenia, a panel naprawdę przyciemnia podświetlenie. Menu: przytrzymaj trzema palcami przez 2 s.
+- **Instalator przez Wi-Fi** (`ios-app/ota/server.py`) do iPada na ścianie: certyfikat lokalnego CA, odczyt UDID, instalacja `itms-services` i wysyłanie raportów awarii z iPada do Maca.
+
+### Naprawione
+- Wersja armv7 jest kompilowana w trybie ARM. Nowy linker Xcode zapisuje punkt startowy bez bitu Thumb, przez co na iOS 10 aplikacja padała z SIGILL.
+
+Panel (`ipad.html`) bez zmian, więc wersja BUILD zostaje 11.13.42.
+
 ## [11.13.42] — 2026-12-19
 
 ### Dodane
