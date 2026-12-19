@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<!-- build: v11.13.43 -->
+<!-- build: v11.13.44 -->
 <title>Dom</title>
 <style>
 :root {
@@ -1417,7 +1417,7 @@ function sGet(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e
 function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}_st[k]=v;}
 
 // CONFIG
-var BUILD='11.13.43';
+var BUILD='11.13.44';
 var HA='',TOK='',DIM=45000;
 var updRemote='';
 var fetchBusy=false;
@@ -1888,6 +1888,53 @@ function haPollStates(cb){
       haGet('states',cb);
     });
   } else haGet('states',cb);
+}
+
+// ── Na żywo: WebSocket z HA (subscribe_entities) — HA sam wysyła zmiany, bez odpytywania co 15 s ──
+var WS=null, wsLive=false, wsOff=false, wsRetry=5000, wsTimer=null, wsUpdT=null, wsLastUpd=0;
+function wsApply(ev){
+  var k,v,e,a,i,ch,mot=false;
+  if(ev.a) for(k in ev.a) if(ev.a.hasOwnProperty(k)){ v=ev.a[k]; E[k]={entity_id:k,state:v.s,attributes:v.a||{}}; if(k===MOTION) mot=true; }
+  if(ev.c) for(k in ev.c) if(ev.c.hasOwnProperty(k)){
+    ch=ev.c[k]; e=E[k]||(E[k]={entity_id:k,state:'unknown',attributes:{}});
+    if(ch['+']){ if(ch['+'].s!==undefined) e.state=ch['+'].s; if(ch['+'].a){ a=ch['+'].a; for(i in a) if(a.hasOwnProperty(i)) e.attributes[i]=a[i]; } }
+    if(ch['-']&&ch['-'].a){ for(i=0;i<ch['-'].a.length;i++) delete e.attributes[ch['-'].a[i]]; }
+    if(k===MOTION) mot=true;
+  }
+  if(ev.r) for(i=0;i<ev.r.length;i++) delete E[ev.r[i]];
+  if(mot) handleMotion(st(MOTION));
+  wsSchedUpd();
+}
+// Przerysowanie najwyżej co 1,5 s (liczniki mocy zmieniają się co sekundę), w tle tylko oznacz
+function wsSchedUpd(){
+  if(dimmed){ updPending=true; if(nightNow()) updNight(); return; }
+  if(wsUpdT) return;
+  var wait=Math.max(0,1500-(Date.now()-wsLastUpd));
+  wsUpdT=setTimeout(function(){ wsUpdT=null; wsLastUpd=Date.now(); if(dimmed){ updPending=true; return; } updPending=false; upd(); },wait);
+}
+function wsStart(){
+  if(wsOff||!window.WebSocket||!HA||!TOK) return;
+  if(WS&&(WS.readyState===0||WS.readyState===1)) return;
+  if(wsTimer){ clearTimeout(wsTimer); wsTimer=null; }
+  if(!pollFilter) rebuildPollFilter();
+  var ws;
+  try{ ws=new WebSocket(HA.replace(/\/$/,'').replace(/^http/,'ws')+'/api/websocket'); }catch(e){ return wsLater(); }
+  WS=ws;
+  ws.onmessage=function(m){
+    var d; try{ d=JSON.parse(m.data); }catch(e){ return; }
+    if(d.type==='auth_required') ws.send(JSON.stringify({type:'auth',access_token:TOK}));
+    else if(d.type==='auth_ok') ws.send(JSON.stringify({id:1,type:'subscribe_entities',entity_ids:pollFilter.split(',')}));
+    else if(d.type==='auth_invalid'){ wsOff=true; ws.close(); }
+    else if(d.type==='result'&&d.id===1){ if(d.success){ wsLive=true; wsRetry=5000; setC(true); } else { wsOff=true; ws.close(); } }
+    else if(d.type==='event'&&d.id===1&&d.event) wsApply(d.event);
+  };
+  ws.onclose=function(){ if(WS===ws){ WS=null; wsLive=false; wsLater(); } };
+  ws.onerror=function(){};
+}
+function wsLater(){
+  if(wsOff||wsTimer) return;
+  wsTimer=setTimeout(function(){ wsTimer=null; wsStart(); },wsRetry);
+  wsRetry=Math.min(wsRetry*2,60000);
 }
 
 function haPost(domain,svc,data,cb){
@@ -4345,6 +4392,8 @@ function confirmEntity(eid,cb){
 function fetch15(){
   if(fetchBusy||!HA||!TOK) return;
   if(dimmed&&nightNow()&&Date.now()-lastFetchT<60000) return; // noc: co minutę wystarczy
+  if(wsLive&&Date.now()-lastFetchT<300000){ if(!dimmed) camEnsureViews(); return; } // na żywo przez WebSocket — pełne odświeżenie tylko co 5 min
+  if(!wsLive) wsStart();
   lastFetchT=Date.now();
   if(!pollFilter) rebuildPollFilter();
   fetchBusy=true;
@@ -4755,7 +4804,7 @@ function applyBright(){
   if(v===curBright) return;
   curBright=v; nativeBright(v);
 }
-window.haPanelResume=function(){ curBright=null; applyBright(); };
+window.haPanelResume=function(){ curBright=null; applyBright(); if(!wsLive){ wsRetry=5000; wsStart(); } };
 function dimCls(){ return nightNow()?'on nclock':'on'; }
 function updNight(){
   var n=new Date(), h=n.getHours(), m=n.getMinutes();
@@ -4799,6 +4848,7 @@ function setDim(on){
 }
 
 function pollMotion(){
+  if(wsLive) return; // ruch przychodzi przez WebSocket natychmiast
   if(dimmed&&nightNow()){ if(Date.now()-lastMotionPoll<30000) return; }
   lastMotionPoll=Date.now();
   haGet('states/'+encodeURIComponent(MOTION),function(err,data){
@@ -4917,7 +4967,7 @@ function startApp(){
   appStarted=true;
   tick(); setInterval(function(){ tick(); nightTick(); },30000);
   loadEntitiesJson(function(){
-    fetch15(); setInterval(fetch15,15000);
+    fetch15(); setInterval(fetch15,15000); wsStart();
     maLoadCfgEntry();
   });
   pollMotion(); setInterval(pollMotion,2500);
