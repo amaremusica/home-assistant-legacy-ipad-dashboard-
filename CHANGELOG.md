@@ -2,6 +2,18 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [11.13.47] — 2026-12-19
+
+### Powiadomienia na panelu 🔔
+- **Pasek powiadomień u góry ekranu** (najwyżej 3 naraz, reszta jako „+N więcej”):
+  - 🧺 **pralka** / 👕 **suszarka** skończyła (przejście z pracy do `end`), ⚠️ błąd urządzenia,
+  - 🖨️ **wydruk 3D gotowy** / błąd druku (K1C),
+  - 🧊 **drzwi lodówki lub zamrażarki otwarte** dłużej niż 2 min, z licznikiem minut (alarm, czerwony),
+  - 🚗 **Volvo niezamknięte** albo **otwarte okno/drzwi/bagażnik/szyberdach** dłużej niż 10 min.
+- Zdarzenia (koniec prania, wydruk) czekają, aż stukniesz „OK”. Stany (otwarte drzwi, niezamknięte auto) znikają same, gdy problem minie, a „ukryj” chowa je do następnej zmiany.
+- Nowe powiadomienie w dzień rozjaśnia wygaszony panel. W nocy alarmy pojawiają się na czerwono na nocnym zegarze, bez rozjaśniania ekranu.
+- Po uruchomieniu panelu stany sprzed startu nie wywołują powiadomień, np. pralka, która już wcześniej skończyła.
+
 ## [11.13.46] — 2026-12-19
 
 ### Tryb świąteczny 🎄

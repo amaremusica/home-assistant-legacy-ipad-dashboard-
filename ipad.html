@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<!-- build: v11.13.46 -->
+<!-- build: v11.13.47 -->
 <title>Dom</title>
 <style>
 :root {
@@ -782,6 +782,24 @@ body.xmas #nc-tico{display:block;}
 #nc-tico.lit .t-tree{fill:rgba(46,160,90,0.55);} #nc-tico.lit .t-trunk{fill:rgba(140,90,50,0.55);} #nc-tico.lit .t-star{fill:rgba(255,200,80,0.75);}
 #nc-tico.lit .t-b1{fill:rgba(255,90,90,0.8);} #nc-tico.lit .t-b2{fill:rgba(255,211,77,0.8);} #nc-tico.lit .t-b3{fill:rgba(96,165,250,0.8);} #nc-tico.lit .t-b4{fill:rgba(255,122,217,0.8);}
 
+
+/* ── Powiadomienia (pralka, suszarka, lodówka, Volvo, drukarka) ── */
+#ntf{position:fixed;top:60px;left:50%;width:560px;max-width:92%;margin-left:-280px;z-index:840;pointer-events:none;}
+@media (max-width:620px){#ntf{left:4%;margin-left:0;}}
+.ntf-i{pointer-events:auto;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:8px;padding:12px 14px 12px 16px;border-radius:16px;background:#2a2620;color:#f5f1ea;border:1px solid rgba(255,255,255,0.12);border-left:4px solid var(--accent);box-shadow:0 6px 18px rgba(0,0,0,0.35);font-size:16px;font-weight:600;cursor:pointer;-webkit-animation:ntfIn .25s ease-out;animation:ntfIn .25s ease-out;}
+.ntf-i .ntf-t{-webkit-flex:1;flex:1;}
+.ntf-i .ntf-x{margin-left:12px;font-size:13px;font-weight:500;opacity:.55;white-space:nowrap;}
+.ntf-i.warn{border-left-color:#f59e0b;}
+body.light .ntf-i{background:#fff;color:#1f2937;border-color:rgba(15,23,42,0.12);}
+.ntf-more{pointer-events:auto;display:inline-block;padding:4px 12px;border-radius:999px;background:#2a2620;color:#f5f1ea;font-size:13px;opacity:.85;}
+body.light .ntf-more{background:#fff;color:#1f2937;}
+.ntf-i.alarm{border-left-color:#ef4444;background:#7f1d1d;color:#fff;border-color:rgba(248,113,113,0.5);}
+body.light .ntf-i.alarm{background:#fee2e2;color:#7f1d1d;}
+@-webkit-keyframes ntfIn{from{opacity:0;-webkit-transform:translateY(-8px);}to{opacity:1;-webkit-transform:none;}}
+@keyframes ntfIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:none;}}
+#nc-ntf{margin-top:22px;font-size:22px;color:rgba(248,113,113,0.8);}
+#nc-ntf div+div{margin-top:6px;}
+
 /* iOS 10 — bez backdrop-filter (wydajność) */
 body.legacy-safari .glass,body.legacy-safari .card,body.legacy-safari .wcard,body.legacy-safari .menu-btn,body.legacy-safari .hbtn,body.legacy-safari #upd-bar,body.legacy-safari #err-bar,body.legacy-safari nav,body.legacy-safari .statecard,body.legacy-safari .aqbars,body.legacy-safari #cs,body.legacy-safari #mot,body.legacy-safari .sp-detail-top,body.legacy-safari .sp-mini,body.legacy-safari .camcard .camlbl,body.legacy-safari #cfg .cbox{
   -webkit-backdrop-filter:none !important;
@@ -896,6 +914,7 @@ body.legacy-safari nav{background:var(--glass2);}
     </div>
   </header>
 
+  <div id="ntf"></div>
   <div id="err-bar">
     <div>
       <div class="upd-txt">Brak połączenia z Home Assistant</div>
@@ -1450,6 +1469,7 @@ body.legacy-safari nav{background:var(--glass2);}
     <div id="nc-time">--:--</div>
     <div id="nc-date"></div>
     <div id="nc-xmas"></div>
+    <div id="nc-ntf"></div>
     <div class="nc-row"><span>na zewnątrz <b id="nc-out">--</b>°</span><span>salon <b id="nc-in">--</b>°</span></div>
     <div class="nc-row"><span id="nc-furtka">furtka <b>--</b></span><span id="nc-auto">auto <b>--</b></span><span id="nc-tree" style="display:none">choinka <b>świeci</b></span></div>
   </div>
@@ -1462,7 +1482,7 @@ function sGet(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e
 function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}_st[k]=v;}
 
 // CONFIG
-var BUILD='11.13.46';
+var BUILD='11.13.47';
 var HA='',TOK='',DIM=45000;
 var updRemote='';
 var fetchBusy=false;
@@ -3008,6 +3028,98 @@ function tLight(eid,cid,sid){
 // CHOINKA (gniazdko switch.ekspres_socket_2) — kafel obok lodówki
 var TREE_EID='switch.ekspres_socket_2';
 
+
+// ── Powiadomienia na panelu ──
+// Zdarzenia (pralka/suszarka skończyła, wydruk gotowy) czekają do stuknięcia; stany (otwarte drzwi lodówki,
+// niezamknięte Volvo) znikają same, gdy problem minie. Nowe powiadomienie w dzień rozjaśnia panel;
+// w nocy alarmy pokazują się na zegarze, bez rozjaśniania.
+var NTF={}, ntfPrev={}, ntfSince={}, ntfSeq=0, ntfHtml=null;
+var NTF_RUN={running:1,rinsing:1,spinning:1,drying:1,steam_softening:1,cool_down:1,detecting:1,rinse_hold:1,cooling:1,wrinkle_care:1,pause:1,printing:1,paused:1,processing:1,'self-testing':1};
+function ntfAdd(id,text,level,cond){
+  var n=NTF[id];
+  if(n&&n.text===text) return;
+  var fresh=!n;
+  NTF[id]={text:text,level:level||'info',cond:!!cond,seq:n?n.seq:++ntfSeq,hidden:n?n.hidden:false};
+  if(fresh) ntfNew(level);
+  ntfRender();
+}
+function ntfDel(id){ if(NTF[id]){ delete NTF[id]; ntfRender(); } }
+function ntfNew(level){
+  if(!dimmed) { lastTouch=Date.now(); armDimTimer(); return; }
+  if(nightNow()) { updNight(); return; }
+  wakeScreen(false);
+}
+function ntfTap(id){
+  var n=NTF[id]; if(!n) return;
+  if(n.cond) n.hidden=true; else delete NTF[id];
+  ntfRender();
+}
+function ntfList(){
+  var a=[], k; for(k in NTF) if(NTF.hasOwnProperty(k)&&!NTF[k].hidden) a.push([k,NTF[k]]);
+  a.sort(function(x,y){ var r={alarm:0,warn:1,info:2}; return (r[x[1].level]-r[y[1].level])||(y[1].seq-x[1].seq); });
+  return a;
+}
+function ntfRender(){
+  var a=ntfList(), h='', i, n, el=document.getElementById('ntf');
+  for(i=0;i<a.length&&i<3;i++){ n=a[i][1];
+    h+='<div class="ntf-i '+n.level+'" onclick="ntfTap(\''+a[i][0]+'\')"><span class="ntf-t">'+n.text+'</span><span class="ntf-x">'+(n.cond?'ukryj':'OK')+'</span></div>'; }
+  if(a.length>3) h+='<div class="ntf-more">+'+(a.length-3)+' więcej</div>';
+  if(el&&h!==ntfHtml){ el.innerHTML=h; ntfHtml=h; }
+  var nh='';
+  for(i=0;i<a.length;i++) if(a[i][1].level==='alarm') nh+='<div>'+a[i][1].text+'</div>';
+  var nc=document.getElementById('nc-ntf'); if(nc&&nc.innerHTML!==nh) nc.innerHTML=nh;
+}
+// Przejście stanu: pierwszy odczyt po starcie tylko zapamiętujemy (bez powiadomień)
+function ntfEdge(eid){
+  var cur=st(eid), was=ntfPrev[eid];
+  if(cur==='--'||cur==='unavailable'||cur==='unknown') return null;
+  ntfPrev[eid]=cur;
+  if(was===undefined||was===cur) return null;
+  return {from:was,to:cur};
+}
+// Ile sekund trwa stan "on"/"unlocked" (liczone od chwili, gdy panel go zobaczył)
+function ntfHeld(eid,val){
+  if(st(eid)===val){ if(!ntfSince[eid]) ntfSince[eid]=Date.now(); return (Date.now()-ntfSince[eid])/1000; }
+  ntfSince[eid]=0; return 0;
+}
+function ntfCheck(){
+  if(!HA||!TOK) return;
+  var e, i, sec, open=[];
+  // Pralka / suszarka
+  var AP=[['sensor.pralka_current_status','pralka','\ud83e\uddfa Pralka skończyła pranie','Pralka zgłasza błąd'],
+          ['sensor.szuszarka_current_status','suszarka','\ud83d\udc55 Suszarka skończyła suszenie','Suszarka zgłasza błąd']];
+  for(i=0;i<AP.length;i++){
+    e=ntfEdge(AP[i][0]); if(!e) continue;
+    if(e.to==='end'&&NTF_RUN[e.from]) ntfAdd(AP[i][1],AP[i][2],'info');
+    else if(e.to==='error') ntfAdd(AP[i][1],'\u26a0\ufe0f '+AP[i][3],'alarm');
+    else if(e.to==='running') ntfDel(AP[i][1]); // nowy cykl
+  }
+  // Drukarka 3D
+  e=ntfEdge('sensor.k1c_creality_print_status');
+  if(e){
+    if(e.to==='completed'&&NTF_RUN[e.from]) ntfAdd('k1c','\ud83d\udda8\ufe0f Wydruk 3D gotowy','info');
+    else if(e.to==='error') ntfAdd('k1c','\u26a0\ufe0f Drukarka 3D: błąd druku','alarm');
+    else if(e.to==='printing') ntfDel('k1c');
+  }
+  // Lodówka / zamrażarka otwarte dłużej niż 2 min
+  var FD=[['binary_sensor.lodowka_fridge_door','lod-f','lodówki'],['binary_sensor.lodowka_freezer_door','lod-z','zamrażarki']];
+  for(i=0;i<FD.length;i++){
+    sec=ntfHeld(FD[i][0],'on');
+    if(sec>=120) ntfAdd(FD[i][1],'\ud83e\uddca Drzwi '+FD[i][2]+' otwarte od '+Math.floor(sec/60)+' min','alarm',true);
+    else ntfDel(FD[i][1]);
+  }
+  // Volvo: niezamknięte albo coś otwarte dłużej niż 10 min
+  sec=ntfHeld(VO.lock,'unlocked');
+  if(sec>=600) ntfAdd('vo-lock','\ud83d\ude97 Volvo niezamknięte','warn',true); else ntfDel('vo-lock');
+  var vmax=0;
+  for(i=0;i<VO.open.length;i++){ var s2=ntfHeld(VO.open[i],'on'); if(s2>0){ open.push(VO.open[i]); if(s2>vmax) vmax=s2; } }
+  if(vmax>=600){
+    var nm=[]; for(i=0;i<open.length;i++){ var o=open[i];
+      var w=o.indexOf('window')>=0?'okno':o.indexOf('door')>=0?'drzwi':o.indexOf('tailgate')>=0?'bagażnik':o.indexOf('sunroof')>=0?'szyberdach':o.indexOf('hood')>=0?'maska':o.indexOf('tank')>=0?'wlew paliwa':'';
+      if(w&&nm.indexOf(w)<0) nm.push(w); }
+    ntfAdd('vo-open','\ud83d\ude97 Volvo: otwarte '+(nm.join(', ')||'drzwi/okno'),'warn',true);
+  } else ntfDel('vo-open');
+}
 // ── Tryb świąteczny: girlanda nad nagłówkiem (świeci, gdy choinka włączona), złote akcenty,
 // odliczanie do Wigilii / Sylwestra, choinka na nocnym zegarze. Wszystko statyczne poza skokowym miganiem.
 var xmasOn=null, xmasW=0;
@@ -5103,6 +5215,7 @@ function startApp(){
   if(appStarted) return;
   appStarted=true;
   tick(); xmasTick(); setInterval(function(){ tick(); nightTick(); xmasTick(); },30000);
+  setInterval(ntfCheck,5000);
   loadEntitiesJson(function(){
     fetch15(); setInterval(fetch15,15000); wsStart();
     maLoadCfgEntry();
