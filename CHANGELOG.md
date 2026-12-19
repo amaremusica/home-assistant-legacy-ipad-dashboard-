@@ -2,6 +2,14 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [11.13.40] — 2026-12-19
+
+### Zmienione
+- **Lodówka w jednym kafelku** — jedna ikona lodówki z zamrażarką (SVG zamiast emoji 🧊, którego iOS 10 nie ma) i obie temperatury obok siebie; kafel zajmuje teraz jedno pole siatki zamiast dwóch.
+
+### Dodane
+- **Choinka** (`switch.ekspres_socket_2`) — kafel na widoku Dom obok lodówki. Włączona: kolorowe lampki migoczą, świeci gwiazda, kafel się podświetla. Wyłączona: choinka ze zgaszonymi lampkami. Dotknięcie włącza/wyłącza. Encja dopisana do `POLL_IDS` (wcześniej jej brakowało, więc stan był zawsze „--”); karta Choinka z prawej kolumny usunięta.
+
 ## [11.13.39] — 2026-11-09
 
 ### Dodane

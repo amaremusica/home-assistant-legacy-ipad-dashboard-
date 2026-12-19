@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<!-- build: v11.13.39 -->
+<!-- build: v11.13.40 -->
 <title>Dom</title>
 <style>
 :root {
@@ -460,10 +460,39 @@ body.light .wst b{color:#0b1220;}
 .rgrid .rcell:nth-child(4) .rtval,.rgrid .rcell:nth-child(5) .rtval,.rgrid .rcell:nth-child(6) .rtval,.rgrid .rcell:nth-child(7) .rtval{font-size:18px;}
 .rgrid .rcell:nth-child(4) .rthum,.rgrid .rcell:nth-child(5) .rthum,.rgrid .rcell:nth-child(6) .rthum,.rgrid .rcell:nth-child(7) .rthum,.rgrid .rcell:nth-child(8) .rthum{font-size:10px;}
 .rcell .rthum{font-size:10px;color:var(--dim);margin-top:2px;text-align:center;}
-.rgrid .rcell-fridge{-webkit-flex:0 1 calc(66.66% - 10px);flex:0 1 calc(66.66% - 10px);}
-.rfr{display:-webkit-flex;display:flex;}
-.rfr-i{-webkit-flex:1;flex:1;min-width:0;}
-.rfr-i+.rfr-i{border-left:1px solid var(--glass-b);}
+/* Lodówka z zamrażarką — jedna ikona, dwie temperatury */
+.fr-ico{display:block;margin:0 auto;}
+.fr-ico rect,.fr-ico line{fill:none;stroke:var(--text);stroke-width:2;stroke-linecap:round;}
+.fr-ico rect{fill:rgba(140,200,255,0.12);}
+.fr-ico .fr-h{stroke-width:2.4;}
+.rgrid .rcell .rfr-v{font-size:16px;white-space:nowrap;}
+.rfr-sep{display:inline-block;width:1px;height:13px;background:var(--glass-b);margin:0 6px;vertical-align:-1px;}
+.rfr-fz{color:#3d9be0;}
+/* Choinka (switch.ekspres_socket_2) — lampki świecą, gdy gniazdko włączone */
+.rgrid .rcell-tree{padding:8px 11px 7px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.rgrid .rcell-tree .rcell-h{margin-bottom:2px;}
+.rcell-tree:active{-webkit-transform:scale(0.97);transform:scale(0.97);}
+.tree-ico{display:block;margin:0 auto;}
+.tree-ico .t-tree{fill:#2c4a34;}
+.tree-ico .t-trunk{fill:#4a3a2c;}
+.tree-ico .t-star{fill:#5c5c5c;}
+.tree-ico .t-b{fill:#6b6b6b;}
+.rcell-tree.lit{background:rgba(255,196,80,0.13);border-color:rgba(255,196,80,0.45);-webkit-box-shadow:0 0 22px rgba(255,196,80,0.3),inset 0 0 18px rgba(255,196,80,0.1);box-shadow:0 0 22px rgba(255,196,80,0.3),inset 0 0 18px rgba(255,196,80,0.1);}
+.rcell-tree.lit .rcell-name,.rcell-tree.lit .rthum{color:#e0a020;}
+.rcell-tree.lit .t-tree{fill:#2f9e4f;}
+.rcell-tree.lit .t-trunk{fill:#8a5a32;}
+.rcell-tree.lit .t-star{fill:#ffd23f;}
+.rcell-tree.lit .t-b1{fill:#ff4d4d;}
+.rcell-tree.lit .t-b2{fill:#ffd84d;}
+.rcell-tree.lit .t-b3{fill:#5cc8ff;}
+.rcell-tree.lit .t-b4{fill:#ff7ad9;}
+.rcell-tree.lit .tree-ico{-webkit-filter:drop-shadow(0 0 4px rgba(255,210,90,0.75));filter:drop-shadow(0 0 4px rgba(255,210,90,0.75));}
+.rcell-tree.lit .t-b{-webkit-animation:twinkle 1.6s ease-in-out infinite;animation:twinkle 1.6s ease-in-out infinite;}
+.rcell-tree.lit .t-b2{-webkit-animation-delay:.4s;animation-delay:.4s;}
+.rcell-tree.lit .t-b3{-webkit-animation-delay:.8s;animation-delay:.8s;}
+.rcell-tree.lit .t-b4{-webkit-animation-delay:1.2s;animation-delay:1.2s;}
+@-webkit-keyframes twinkle{0%,100%{opacity:1;}50%{opacity:.35;}}
+@keyframes twinkle{0%,100%{opacity:1;}50%{opacity:.35;}}
 
 /* Wiersz kontrolek (Schody / Brama) */
 .ctlrow{display:-webkit-flex;display:flex;-webkit-flex:0 0 auto;flex:0 0 auto;min-height:72px;}
@@ -947,12 +976,27 @@ body.legacy-safari nav{background:var(--glass2);}
                 <div class="rthum"><span id="rh-po">--</span>%</div>
                 <div class="rk1c" id="rk1c-mini" style="display:none;font-size:9px;color:var(--accent);margin-top:1px;text-align:center;line-height:1.2;"></div>
               </div>
-              <div class="rcell glass rcell-fridge" title="Lodówka">
+              <div class="rcell glass rcell-fridge" title="Lodówka z zamrażarką">
                 <div class="rcell-h"><span class="rcell-name">Lodówka</span></div>
-                <div class="rfr">
-                  <div class="rfr-i"><div class="ricon">🧊</div><div class="rtval"><span id="ft2">--</span>°</div><div class="rthum">lodówka</div></div>
-                  <div class="rfr-i"><div class="ricon">❄️</div><div class="rtval"><span id="fzt">--</span>°</div><div class="rthum">zamrażarka</div></div>
-                </div>
+                <div class="ricon"><svg class="fr-ico" viewBox="0 0 24 32" width="18" height="24" aria-hidden="true"><rect x="4" y="1" width="16" height="30" rx="3"/><line x1="4" y1="11.5" x2="20" y2="11.5"/><line class="fr-h" x1="16.5" y1="4.5" x2="16.5" y2="8.5"/><line class="fr-h" x1="16.5" y1="15" x2="16.5" y2="21"/></svg></div>
+                <div class="rtval rfr-v"><span><span id="ft2">--</span>°</span><i class="rfr-sep"></i><span class="rfr-fz"><span id="fzt">--</span>°</span></div>
+                <div class="rthum">lodówka · zamr.</div>
+              </div>
+              <div class="rcell glass rcell-tree" id="rc-choinka" onclick="tTree()" title="Choinka">
+                <div class="rcell-h"><span class="rcell-name">Choinka</span></div>
+                <div class="ricon"><svg class="tree-ico" viewBox="0 0 32 38" width="30" height="36" aria-hidden="true">
+                  <polygon class="t-star" points="16,0.5 17.6,4.2 21.5,4.4 18.5,6.9 19.5,10.7 16,8.6 12.5,10.7 13.5,6.9 10.5,4.4 14.4,4.2"/>
+                  <polygon class="t-tree" points="16,7 23,16 19.5,16 26,24.5 21.5,24.5 29,33 3,33 10.5,24.5 6,24.5 12.5,16 9,16"/>
+                  <rect class="t-trunk" x="13.5" y="33" width="5" height="4.5" rx="1"/>
+                  <circle class="t-b t-b1" cx="15" cy="13.5" r="1.6"/>
+                  <circle class="t-b t-b2" cx="12.5" cy="20.5" r="1.7"/>
+                  <circle class="t-b t-b3" cx="19.5" cy="19.5" r="1.7"/>
+                  <circle class="t-b t-b4" cx="16" cy="25" r="1.8"/>
+                  <circle class="t-b t-b1" cx="9.5" cy="29.5" r="1.8"/>
+                  <circle class="t-b t-b2" cx="22.5" cy="29" r="1.8"/>
+                  <circle class="t-b t-b3" cx="16.5" cy="30.5" r="1.6"/>
+                </svg></div>
+                <div class="rthum" id="ss-choinka">--</div>
               </div>
             </div>
             <div class="card ecard mid-grow">
@@ -1010,12 +1054,7 @@ body.legacy-safari nav{background:var(--glass2);}
               <div class="statecard sc-emerald" id="sc-furtka" onclick="tSwitch('switch.furtka',null,true)">
                 <div class="sc-l"><span class="scico">🚪</span><span class="scname">Furtka</span></div>
                 <span class="scstate" id="ss-furtka">--</span>
-              </div>
-              <div class="statecard sc-emerald" id="sc-choinka" onclick="tSwitch('switch.ekspres_socket_2');uStateCard('switch.ekspres_socket_2','sc-choinka','ss-choinka','Świeci','Zgaszona')">
-                <div class="sc-l"><span class="scico">🎄</span><span class="scname">Choinka</span></div>
-                <span class="scstate" id="ss-choinka">--</span>
-              </div>
-            </div>
+              </div>            </div>
           </div>
 
         </div>
@@ -1357,7 +1396,7 @@ function sGet(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e
 function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}_st[k]=v;}
 
 // CONFIG
-var BUILD='11.13.39';
+var BUILD='11.13.40';
 var HA='',TOK='',DIM=45000;
 var updRemote='';
 var fetchBusy=false;
@@ -1388,7 +1427,7 @@ var LIGHT_PAULA='light.paula_swiatlo_2';
 var SENS_POD_T='sensor.timmerflotte_temp_hmd_sensor_temperatura';
 var SENS_POD_H='sensor.timmerflotte_temp_hmd_sensor_wilgotnosc';
 var CFG_KEYS=['ha_url','ha_token','ha_dim','ha_motion','ha_spotify','ha_spotify_src','ha_ma_url','ha_ma_token','ha_ma_eid','ha_ma_player','ha_trash','ha_run','ha_tv','ha_bed1','ha_bed2','ha_bed1_lbl','ha_bed2_lbl','theme','accent','bg_level'];
-var POLL_IDS=['sensor.volvo_xc60_distance_to_empty_tank','sensor.volvo_xc60_fuel_amount','lock.volvo_xc60_lock','device_tracker.volvo_xc60_location','sensor.volvo_xc60_odometer','sensor.volvo_xc60_time_to_service','binary_sensor.volvo_xc60_washer_fluid','binary_sensor.volvo_xc60_door_front_left','binary_sensor.volvo_xc60_door_front_right','binary_sensor.volvo_xc60_door_rear_left','binary_sensor.volvo_xc60_door_rear_right','binary_sensor.volvo_xc60_tailgate','binary_sensor.volvo_xc60_hood','binary_sensor.volvo_xc60_window_front_left','binary_sensor.volvo_xc60_window_front_right','binary_sensor.volvo_xc60_window_rear_left','binary_sensor.volvo_xc60_window_rear_right','binary_sensor.volvo_xc60_sunroof','binary_sensor.volvo_xc60_tank_lid','binary_sensor.lodowka_freezer_door','binary_sensor.lodowka_fridge_door','button.k1c_creality_pause_print','button.k1c_creality_resume_print','button.k1c_creality_stop_print','calendar.zeromiekiszon_treningi_marcin','camera.front','camera.tyl','light.lazienka_gora_swiatlo_swiatlo','light.lazienka_gora_swiatlo_swiatlo_2','light.lazienka_gora_swiatlo_swiatlo_3','light.led_kuchnia','light.led_kuchnia_i','light.led_salon_okno','light.led_tv_2','light.paula_swiatlo_2','light.swiatlo_garderoba_swiatlo','light.swiatlo_garderoba_swiatlo_2','light.swiatlo_garderoba_swiatlo_3','light.swiatlo_kuchnia_swiatlo_2','light.swiatlo_kuchnia_swiatlo_3','light.swiatlo_lazienka_swiatlo','light.swiatlo_lazienka_swiatlo_2','light.swiatlo_lazienka_swiatlo_3','light.swiatlo_salon_swiatlo','light.swiatlo_salon_swiatlo_2','light.swiatlo_salon_swiatlo_3','light.swiatlo_sypialnia_swiatlo','light.wiatrolap_gorne_swiatlo','light.wiatrolap_gorne_swiatlo_2','sensor.k1c_creality_bed_temperature','sensor.k1c_creality_current_object','sensor.k1c_creality_nozzle_temperature','sensor.k1c_creality_position_x','sensor.k1c_creality_position_y','sensor.k1c_creality_print_job_time','sensor.k1c_creality_print_progress','sensor.k1c_creality_print_status','sensor.k1c_creality_print_time_left','sensor.k1c_creality_total_layers','sensor.k1c_creality_working_layer','sensor.lodowka_freezer_temperature','sensor.lodowka_fridge_temperature','sensor.lodowka_moc','sensor.parcel_locker_wol02bapp_cisnienie','sensor.parcel_locker_wol02bapp_norma_pm_10','sensor.parcel_locker_wol02bapp_norma_pm_2_5','sensor.parcel_locker_wol02bapp_pm_10','sensor.parcel_locker_wol02bapp_pm_2_5','sensor.parcel_locker_wol02bapp_polish_air_quality_index','sensor.parcel_locker_wol02bapp_temperatura','sensor.parcel_locker_wol02bapp_wilgotnosc','sensor.pralka_current_status','sensor.swiatlo_kuchnia_temperatura_urzadzenia','sensor.szuszarka_current_status','sensor.temperatura_garderoba_temperatura','sensor.temperatura_garderoba_wilgotnosc','sensor.termometr_lazienka_bateria','sensor.termometr_lazienka_temperatura','sensor.termometr_lazienka_wilgotnosc','sensor.termometr_ogrod_cisnienie','sensor.termometr_ogrod_temperatura','sensor.termometr_ogrod_wilgotnosc','sensor.salon_termometr_salon_cisnienie','sensor.salon_termometr_salon_temperatura','sensor.salon_termometr_salon_wilgotnosc','sensor.termometr_sypialnia_cisnienie','sensor.termometr_sypialnia_temperatura','sensor.termometr_sypialnia_wilgotnosc','sensor.timmerflotte_temp_hmd_sensor_temperatura','sensor.sypialnia_paula_paula_temperatura_temperatura','sensor.timmerflotte_temp_hmd_sensor_wilgotnosc','sensor.sypialnia_paula_paula_temperatura_wilgotnosc','sensor.zamel_mew_01_energia_pobrana','sensor.zamel_mew_01_moc_l1','sensor.zamel_mew_01_moc_l2','sensor.zamel_mew_01_moc_l3','sensor.zamel_mew_01_napiecie_l1','sensor.zamel_mew_01_napiecie_l2','sensor.zamel_mew_01_napiecie_l3','sensor.sensor_52067_pm10','sensor.sensor_52067_pm2_5','sun.sun','switch.s1e_poddasze_reflektor','switch.s1e_poddasze_srodkowy','switch.s1e_poddasze_prawy','switch.furtka','switch.szafa_wiatrolap','switch.smart_switch_b78c','weather.forecast_dom'];
+var POLL_IDS=['sensor.volvo_xc60_distance_to_empty_tank','sensor.volvo_xc60_fuel_amount','lock.volvo_xc60_lock','device_tracker.volvo_xc60_location','sensor.volvo_xc60_odometer','sensor.volvo_xc60_time_to_service','binary_sensor.volvo_xc60_washer_fluid','binary_sensor.volvo_xc60_door_front_left','binary_sensor.volvo_xc60_door_front_right','binary_sensor.volvo_xc60_door_rear_left','binary_sensor.volvo_xc60_door_rear_right','binary_sensor.volvo_xc60_tailgate','binary_sensor.volvo_xc60_hood','binary_sensor.volvo_xc60_window_front_left','binary_sensor.volvo_xc60_window_front_right','binary_sensor.volvo_xc60_window_rear_left','binary_sensor.volvo_xc60_window_rear_right','binary_sensor.volvo_xc60_sunroof','binary_sensor.volvo_xc60_tank_lid','binary_sensor.lodowka_freezer_door','binary_sensor.lodowka_fridge_door','button.k1c_creality_pause_print','button.k1c_creality_resume_print','button.k1c_creality_stop_print','calendar.zeromiekiszon_treningi_marcin','camera.front','camera.tyl','light.lazienka_gora_swiatlo_swiatlo','light.lazienka_gora_swiatlo_swiatlo_2','light.lazienka_gora_swiatlo_swiatlo_3','light.led_kuchnia','light.led_kuchnia_i','light.led_salon_okno','light.led_tv_2','light.paula_swiatlo_2','light.swiatlo_garderoba_swiatlo','light.swiatlo_garderoba_swiatlo_2','light.swiatlo_garderoba_swiatlo_3','light.swiatlo_kuchnia_swiatlo_2','light.swiatlo_kuchnia_swiatlo_3','light.swiatlo_lazienka_swiatlo','light.swiatlo_lazienka_swiatlo_2','light.swiatlo_lazienka_swiatlo_3','light.swiatlo_salon_swiatlo','light.swiatlo_salon_swiatlo_2','light.swiatlo_salon_swiatlo_3','light.swiatlo_sypialnia_swiatlo','light.wiatrolap_gorne_swiatlo','light.wiatrolap_gorne_swiatlo_2','sensor.k1c_creality_bed_temperature','sensor.k1c_creality_current_object','sensor.k1c_creality_nozzle_temperature','sensor.k1c_creality_position_x','sensor.k1c_creality_position_y','sensor.k1c_creality_print_job_time','sensor.k1c_creality_print_progress','sensor.k1c_creality_print_status','sensor.k1c_creality_print_time_left','sensor.k1c_creality_total_layers','sensor.k1c_creality_working_layer','sensor.lodowka_freezer_temperature','sensor.lodowka_fridge_temperature','sensor.lodowka_moc','sensor.parcel_locker_wol02bapp_cisnienie','sensor.parcel_locker_wol02bapp_norma_pm_10','sensor.parcel_locker_wol02bapp_norma_pm_2_5','sensor.parcel_locker_wol02bapp_pm_10','sensor.parcel_locker_wol02bapp_pm_2_5','sensor.parcel_locker_wol02bapp_polish_air_quality_index','sensor.parcel_locker_wol02bapp_temperatura','sensor.parcel_locker_wol02bapp_wilgotnosc','sensor.pralka_current_status','sensor.swiatlo_kuchnia_temperatura_urzadzenia','sensor.szuszarka_current_status','sensor.temperatura_garderoba_temperatura','sensor.temperatura_garderoba_wilgotnosc','sensor.termometr_lazienka_bateria','sensor.termometr_lazienka_temperatura','sensor.termometr_lazienka_wilgotnosc','sensor.termometr_ogrod_cisnienie','sensor.termometr_ogrod_temperatura','sensor.termometr_ogrod_wilgotnosc','sensor.salon_termometr_salon_cisnienie','sensor.salon_termometr_salon_temperatura','sensor.salon_termometr_salon_wilgotnosc','sensor.termometr_sypialnia_cisnienie','sensor.termometr_sypialnia_temperatura','sensor.termometr_sypialnia_wilgotnosc','sensor.timmerflotte_temp_hmd_sensor_temperatura','sensor.sypialnia_paula_paula_temperatura_temperatura','sensor.timmerflotte_temp_hmd_sensor_wilgotnosc','sensor.sypialnia_paula_paula_temperatura_wilgotnosc','sensor.zamel_mew_01_energia_pobrana','sensor.zamel_mew_01_moc_l1','sensor.zamel_mew_01_moc_l2','sensor.zamel_mew_01_moc_l3','sensor.zamel_mew_01_napiecie_l1','sensor.zamel_mew_01_napiecie_l2','sensor.zamel_mew_01_napiecie_l3','sensor.sensor_52067_pm10','sensor.sensor_52067_pm2_5','sun.sun','switch.s1e_poddasze_reflektor','switch.s1e_poddasze_srodkowy','switch.s1e_poddasze_prawy','switch.furtka','switch.szafa_wiatrolap','switch.smart_switch_b78c','switch.ekspres_socket_2','weather.forecast_dom'];
 
 function rebuildPollFilter(){
   var map={}, list=POLL_IDS.slice(0), extras=[], i, id, dyn, k, out=[];
@@ -2573,7 +2612,7 @@ function upd(){
 
   uStateCard('switch.smart_switch_b78c','sc-brama','ss-brama','Impuls…','Naciśnij'); // przekaźnik impulsowy — HA nie zna położenia bramy
   uStateCard('switch.furtka','sc-furtka','ss-furtka','Otwarta','Zamknięta');
-  uStateCard('switch.ekspres_socket_2','sc-choinka','ss-choinka','Świeci','Zgaszona');
+  uTree();
   updEnergyCard();
   tx('ft2', fmt1(st('sensor.lodowka_fridge_temperature')));
   tx('fzt', fmt1(st('sensor.lodowka_freezer_temperature')));
@@ -2816,6 +2855,21 @@ function tLight(eid,cid,sid){
   haPost('light',on?'turn_off':'turn_on',{entity_id:eid},function(){
     confirmEntity(eid,function(){ if(sid) uLC(eid,cid,sid); });
   });
+}
+
+// CHOINKA (gniazdko switch.ekspres_socket_2) — kafel obok lodówki
+var TREE_EID='switch.ekspres_socket_2';
+function uTree(){
+  var s=st(TREE_EID), c=document.getElementById('rc-choinka');
+  if(c) setCls(c,'rcell glass rcell-tree'+(s==='on'?' lit':''));
+  tx('ss-choinka',s==='on'?'świeci':(s==='off'?'zgaszona':'--'));
+}
+function tTree(){
+  var on=(E[TREE_EID]&&E[TREE_EID].state==='on');
+  if(!E[TREE_EID]) E[TREE_EID]={attributes:{}};
+  E[TREE_EID].state=on?'off':'on';   // optymistycznie
+  uTree();
+  haPost('switch',on?'turn_off':'turn_on',{entity_id:TREE_EID},function(){ confirmEntity(TREE_EID,uTree); });
 }
 
 function tSwitch(eid,cid,pulse){
