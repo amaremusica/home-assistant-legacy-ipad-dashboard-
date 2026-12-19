@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<!-- build: v11.13.42 -->
+<!-- build: v11.13.43 -->
 <title>Dom</title>
 <style>
 :root {
@@ -492,6 +492,7 @@ body.light .wst b{color:#0b1220;}
 .rcell-tree.lit .t-b3{-webkit-animation-delay:.8s;animation-delay:.8s;}
 .rcell-tree.lit .t-b4{-webkit-animation-delay:1.2s;animation-delay:1.2s;}
 @-webkit-keyframes twinkle{0%,100%{opacity:1;}50%{opacity:.35;}}
+body.legacy-safari .rcell-tree.lit .t-b{-webkit-animation-timing-function:steps(1,end);animation-timing-function:steps(1,end);-webkit-animation-duration:2.4s;animation-duration:2.4s;}
 @keyframes twinkle{0%,100%{opacity:1;}50%{opacity:.35;}}
 
 /* Wiersz kontrolek (Schody / Brama) */
@@ -1416,7 +1417,7 @@ function sGet(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e
 function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}_st[k]=v;}
 
 // CONFIG
-var BUILD='11.13.42';
+var BUILD='11.13.43';
 var HA='',TOK='',DIM=45000;
 var updRemote='';
 var fetchBusy=false;
@@ -1458,7 +1459,11 @@ function rebuildPollFilter(){
   for(i=0;i<list.length;i++){ id=list[i]; if(id) map[id]=1; }
   for(k in map) if(map.hasOwnProperty(k)) out.push(k);
   pollFilter=out.join(',');
+  // Szablon HA zwracający tylko te encje (/api/states ignoruje filter_entity_id i oddaje WSZYSTKIE — setki KB co 15 s)
+  POLL_TPL='{%- set ns = namespace(o=[]) -%}{%- for i in '+JSON.stringify(out)+' -%}{%- set s = states[i] -%}{%- if s -%}'+
+    '{%- set ns.o = ns.o + [{"entity_id":i,"state":s.state,"attributes":s.attributes}] -%}{%- endif -%}{%- endfor -%}{{ ns.o | tojson }}';
 }
+var POLL_TPL='', pollTplOk=true;
 
 function loadEntitiesJson(cb){
   if(!HA){ rebuildPollFilter(); if(cb) cb(); return; }
@@ -1860,6 +1865,29 @@ function haGet(path,cb){
   x.onerror=function(){cb(new Error('net'));};
   x.ontimeout=function(){cb(new Error('timeout'));};
   x.send();
+}
+
+function haTemplate(tpl,cb){
+  var x=new XMLHttpRequest();
+  x.open('POST',HA+'/api/template',true);
+  x.setRequestHeader('Authorization','Bearer '+TOK);
+  x.setRequestHeader('Content-Type','application/json');
+  x.timeout=8000;
+  x.onload=function(){if(x.status===200){try{cb(null,JSON.parse(x.responseText));}catch(e){cb(new Error('parse'));}}else{cb(new Error(x.status));}};
+  x.onerror=function(){cb(new Error('net'));};
+  x.ontimeout=function(){cb(new Error('timeout'));};
+  x.send(JSON.stringify({template:tpl}));
+}
+// Stany encji panelu: szablon (kilka-kilkanaście KB) albo — gdy HA go odrzuci — pełne /api/states
+function haPollStates(cb){
+  if(pollTplOk&&POLL_TPL){
+    haTemplate(POLL_TPL,function(err,data){
+      if(!err&&data&&typeof data.length==='number') return cb(null,data);
+      if(err&&(err.message==='net'||err.message==='timeout'||err.message==='401'||err.message==='403')) return cb(err);
+      pollTplOk=false; // np. 400/500 lub zła odpowiedź — wracamy do starej metody
+      haGet('states',cb);
+    });
+  } else haGet('states',cb);
 }
 
 function haPost(domain,svc,data,cb){
@@ -4320,7 +4348,7 @@ function fetch15(){
   lastFetchT=Date.now();
   if(!pollFilter) rebuildPollFilter();
   fetchBusy=true;
-  haGet('states?filter_entity_id='+encodeURIComponent(pollFilter),function(err,data){
+  haPollStates(function(err,data){
     fetchBusy=false;
     if(err){
       var msg='Sprawdź adres URL i sieć w ☰';

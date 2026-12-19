@@ -2,6 +2,12 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [11.13.43] — 2026-12-19
+
+### Szybciej
+- **Panel pobiera z HA tylko swoje encje (ok. 27 KB zamiast ok. 630 KB co 15 s).** `/api/states?filter_entity_id=…` ignoruje filtr i zwraca wszystkie 1229 encji, więc iPad co 15 sekund pobierał i parsował setki kilobajtów. Teraz używa szablonu `POST /api/template` z listą tylko tych ~120 encji. Jeśli HA odrzuci szablon, panel sam wraca do starej metody. Mniej przycięć, mniej pamięci, szybsze reakcje.
+- **Choinka na iPadzie 4 miga skokowo** (jak prawdziwe lampki), zamiast płynnie zmieniać jasność 60 razy na sekundę. Wygląda tak samo, a ekran nie jest ciągle przerysowywany.
+
 ## [Aplikacja iOS 1.0] — 2026-12-19
 
 ### Dodane
