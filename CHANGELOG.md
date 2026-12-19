@@ -2,6 +2,15 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [11.13.46] — 2026-12-19
+
+### Tryb świąteczny 🎄
+- **Girlanda lampek nad nagłówkiem**: kolorowe żarówki na przewodzie, które świecą i migają, gdy choinka (`switch.ekspres_socket_2`) jest włączona. Przy zgaszonej choince lampki też są zgaszone.
+- **Świąteczne kolory**: złote akcenty zamiast zwykłego koloru, czerwono-zielona poświata w tle i kilka delikatnych płatków śniegu. Wszystko statyczne, więc bez kosztu wydajności.
+- **Odliczanie w nagłówku**: „Do Wigilii: 5 dni”, „Jutro Wigilia!”, „Wesołych Świąt!” (24–26.12), „Do Sylwestra…”, „Dziś Sylwester!”, „Szczęśliwego 2027!” (1–6.01).
+- **Nocny zegar**: nad godziną choinka, która świeci, gdy prawdziwa jest włączona, a pod datą odliczanie.
+- Włącza się sam od 1 grudnia do 6 stycznia. Można to zmienić w ☰ → Ściemnianie ekranu → Tryb świąteczny (automatycznie / zawsze / wyłączony).
+
 ## [11.13.45] — 2026-12-19 (wymaga aplikacji HA Panel 1.1)
 
 ### Kamery natywnie
