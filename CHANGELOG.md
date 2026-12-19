@@ -2,6 +2,15 @@
 
 Wszystkie istotne zmiany w panelu iPad (iOS 10) są dokumentowane w tym pliku.
 
+## [11.13.41] — 2026-12-19
+
+### Zmienione
+- **Kamery płynniej na iPadzie 4.** Źródłem są teraz kamery z Frigate (`camera.front_2`, `camera.tyl_2`): Frigate trzyma ostatnią klatkę w pamięci i oddaje ją od ręki, zamiast budzić kamerę EZVIZ przy każdej migawce. Gdy Frigate jest niedostępny, panel sam wraca na `camera.front` / `camera.tyl`.
+- Migawki pobierane w rozmiarze kafla (`width`/`height` w `camera_proxy`, maks. 1280 px) zamiast pełnej rozdzielczości — mniej danych i dekodowania na A6X.
+- Odświeżanie co ~1 s zamiast co 3 s; następna klatka dopiero po przyjściu poprzedniej.
+- Gotowa klatka jest podmieniana w całości zamiast ponownego ustawiania `src` — bez drugiego pobrania tego samego obrazu i bez mignięć.
+- Encje Frigate dopisane do `POLL_IDS`.
+
 ## [11.13.40] — 2026-12-19
 
 ### Zmienione

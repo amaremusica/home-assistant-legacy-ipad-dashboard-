@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<!-- build: v11.13.40 -->
+<!-- build: v11.13.41 -->
 <title>Dom</title>
 <style>
 :root {
@@ -1337,7 +1337,7 @@ body.legacy-safari nav{background:var(--glass2);}
         <div class="camcard" onclick="camTapLive(0)"><video id="cam-front-v" autoplay muted playsinline webkit-playsinline></video><img id="cam-front" alt="Front" style="display:none"><div class="camoff" id="camoff-front">brak obrazu</div><div class="camlbl">Front</div></div>
         <div class="camcard" onclick="camTapLive(1)"><video id="cam-tyl-v" autoplay muted playsinline webkit-playsinline></video><img id="cam-tyl" alt="Tył" style="display:none"><div class="camoff" id="camoff-tyl">brak obrazu</div><div class="camlbl">Tył</div></div>
       </div>
-      <p id="cam-note" style="font-size:11px;color:var(--dim);margin-top:10px;text-align:center;">EZVIZ — strumień MJPEG + migawka (stabilny na iPad).</p>
+      <p id="cam-note" style="font-size:11px;color:var(--dim);margin-top:10px;text-align:center;">Frigate — migawki ~1/s w rozmiarze kafla (zapas: EZVIZ). Stuknij, aby włączyć na żywo.</p>
     </div>
 
     <!-- ZERO MIEKISZON — pełna strona (iframe blokuje logowanie na iOS 10) -->
@@ -1396,7 +1396,7 @@ function sGet(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e
 function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}_st[k]=v;}
 
 // CONFIG
-var BUILD='11.13.40';
+var BUILD='11.13.41';
 var HA='',TOK='',DIM=45000;
 var updRemote='';
 var fetchBusy=false;
@@ -1427,7 +1427,7 @@ var LIGHT_PAULA='light.paula_swiatlo_2';
 var SENS_POD_T='sensor.timmerflotte_temp_hmd_sensor_temperatura';
 var SENS_POD_H='sensor.timmerflotte_temp_hmd_sensor_wilgotnosc';
 var CFG_KEYS=['ha_url','ha_token','ha_dim','ha_motion','ha_spotify','ha_spotify_src','ha_ma_url','ha_ma_token','ha_ma_eid','ha_ma_player','ha_trash','ha_run','ha_tv','ha_bed1','ha_bed2','ha_bed1_lbl','ha_bed2_lbl','theme','accent','bg_level'];
-var POLL_IDS=['sensor.volvo_xc60_distance_to_empty_tank','sensor.volvo_xc60_fuel_amount','lock.volvo_xc60_lock','device_tracker.volvo_xc60_location','sensor.volvo_xc60_odometer','sensor.volvo_xc60_time_to_service','binary_sensor.volvo_xc60_washer_fluid','binary_sensor.volvo_xc60_door_front_left','binary_sensor.volvo_xc60_door_front_right','binary_sensor.volvo_xc60_door_rear_left','binary_sensor.volvo_xc60_door_rear_right','binary_sensor.volvo_xc60_tailgate','binary_sensor.volvo_xc60_hood','binary_sensor.volvo_xc60_window_front_left','binary_sensor.volvo_xc60_window_front_right','binary_sensor.volvo_xc60_window_rear_left','binary_sensor.volvo_xc60_window_rear_right','binary_sensor.volvo_xc60_sunroof','binary_sensor.volvo_xc60_tank_lid','binary_sensor.lodowka_freezer_door','binary_sensor.lodowka_fridge_door','button.k1c_creality_pause_print','button.k1c_creality_resume_print','button.k1c_creality_stop_print','calendar.zeromiekiszon_treningi_marcin','camera.front','camera.tyl','light.lazienka_gora_swiatlo_swiatlo','light.lazienka_gora_swiatlo_swiatlo_2','light.lazienka_gora_swiatlo_swiatlo_3','light.led_kuchnia','light.led_kuchnia_i','light.led_salon_okno','light.led_tv_2','light.paula_swiatlo_2','light.swiatlo_garderoba_swiatlo','light.swiatlo_garderoba_swiatlo_2','light.swiatlo_garderoba_swiatlo_3','light.swiatlo_kuchnia_swiatlo_2','light.swiatlo_kuchnia_swiatlo_3','light.swiatlo_lazienka_swiatlo','light.swiatlo_lazienka_swiatlo_2','light.swiatlo_lazienka_swiatlo_3','light.swiatlo_salon_swiatlo','light.swiatlo_salon_swiatlo_2','light.swiatlo_salon_swiatlo_3','light.swiatlo_sypialnia_swiatlo','light.wiatrolap_gorne_swiatlo','light.wiatrolap_gorne_swiatlo_2','sensor.k1c_creality_bed_temperature','sensor.k1c_creality_current_object','sensor.k1c_creality_nozzle_temperature','sensor.k1c_creality_position_x','sensor.k1c_creality_position_y','sensor.k1c_creality_print_job_time','sensor.k1c_creality_print_progress','sensor.k1c_creality_print_status','sensor.k1c_creality_print_time_left','sensor.k1c_creality_total_layers','sensor.k1c_creality_working_layer','sensor.lodowka_freezer_temperature','sensor.lodowka_fridge_temperature','sensor.lodowka_moc','sensor.parcel_locker_wol02bapp_cisnienie','sensor.parcel_locker_wol02bapp_norma_pm_10','sensor.parcel_locker_wol02bapp_norma_pm_2_5','sensor.parcel_locker_wol02bapp_pm_10','sensor.parcel_locker_wol02bapp_pm_2_5','sensor.parcel_locker_wol02bapp_polish_air_quality_index','sensor.parcel_locker_wol02bapp_temperatura','sensor.parcel_locker_wol02bapp_wilgotnosc','sensor.pralka_current_status','sensor.swiatlo_kuchnia_temperatura_urzadzenia','sensor.szuszarka_current_status','sensor.temperatura_garderoba_temperatura','sensor.temperatura_garderoba_wilgotnosc','sensor.termometr_lazienka_bateria','sensor.termometr_lazienka_temperatura','sensor.termometr_lazienka_wilgotnosc','sensor.termometr_ogrod_cisnienie','sensor.termometr_ogrod_temperatura','sensor.termometr_ogrod_wilgotnosc','sensor.salon_termometr_salon_cisnienie','sensor.salon_termometr_salon_temperatura','sensor.salon_termometr_salon_wilgotnosc','sensor.termometr_sypialnia_cisnienie','sensor.termometr_sypialnia_temperatura','sensor.termometr_sypialnia_wilgotnosc','sensor.timmerflotte_temp_hmd_sensor_temperatura','sensor.sypialnia_paula_paula_temperatura_temperatura','sensor.timmerflotte_temp_hmd_sensor_wilgotnosc','sensor.sypialnia_paula_paula_temperatura_wilgotnosc','sensor.zamel_mew_01_energia_pobrana','sensor.zamel_mew_01_moc_l1','sensor.zamel_mew_01_moc_l2','sensor.zamel_mew_01_moc_l3','sensor.zamel_mew_01_napiecie_l1','sensor.zamel_mew_01_napiecie_l2','sensor.zamel_mew_01_napiecie_l3','sensor.sensor_52067_pm10','sensor.sensor_52067_pm2_5','sun.sun','switch.s1e_poddasze_reflektor','switch.s1e_poddasze_srodkowy','switch.s1e_poddasze_prawy','switch.furtka','switch.szafa_wiatrolap','switch.smart_switch_b78c','switch.ekspres_socket_2','weather.forecast_dom'];
+var POLL_IDS=['sensor.volvo_xc60_distance_to_empty_tank','sensor.volvo_xc60_fuel_amount','lock.volvo_xc60_lock','device_tracker.volvo_xc60_location','sensor.volvo_xc60_odometer','sensor.volvo_xc60_time_to_service','binary_sensor.volvo_xc60_washer_fluid','binary_sensor.volvo_xc60_door_front_left','binary_sensor.volvo_xc60_door_front_right','binary_sensor.volvo_xc60_door_rear_left','binary_sensor.volvo_xc60_door_rear_right','binary_sensor.volvo_xc60_tailgate','binary_sensor.volvo_xc60_hood','binary_sensor.volvo_xc60_window_front_left','binary_sensor.volvo_xc60_window_front_right','binary_sensor.volvo_xc60_window_rear_left','binary_sensor.volvo_xc60_window_rear_right','binary_sensor.volvo_xc60_sunroof','binary_sensor.volvo_xc60_tank_lid','binary_sensor.lodowka_freezer_door','binary_sensor.lodowka_fridge_door','button.k1c_creality_pause_print','button.k1c_creality_resume_print','button.k1c_creality_stop_print','calendar.zeromiekiszon_treningi_marcin','camera.front','camera.tyl','light.lazienka_gora_swiatlo_swiatlo','light.lazienka_gora_swiatlo_swiatlo_2','light.lazienka_gora_swiatlo_swiatlo_3','light.led_kuchnia','light.led_kuchnia_i','light.led_salon_okno','light.led_tv_2','light.paula_swiatlo_2','light.swiatlo_garderoba_swiatlo','light.swiatlo_garderoba_swiatlo_2','light.swiatlo_garderoba_swiatlo_3','light.swiatlo_kuchnia_swiatlo_2','light.swiatlo_kuchnia_swiatlo_3','light.swiatlo_lazienka_swiatlo','light.swiatlo_lazienka_swiatlo_2','light.swiatlo_lazienka_swiatlo_3','light.swiatlo_salon_swiatlo','light.swiatlo_salon_swiatlo_2','light.swiatlo_salon_swiatlo_3','light.swiatlo_sypialnia_swiatlo','light.wiatrolap_gorne_swiatlo','light.wiatrolap_gorne_swiatlo_2','sensor.k1c_creality_bed_temperature','sensor.k1c_creality_current_object','sensor.k1c_creality_nozzle_temperature','sensor.k1c_creality_position_x','sensor.k1c_creality_position_y','sensor.k1c_creality_print_job_time','sensor.k1c_creality_print_progress','sensor.k1c_creality_print_status','sensor.k1c_creality_print_time_left','sensor.k1c_creality_total_layers','sensor.k1c_creality_working_layer','sensor.lodowka_freezer_temperature','sensor.lodowka_fridge_temperature','sensor.lodowka_moc','sensor.parcel_locker_wol02bapp_cisnienie','sensor.parcel_locker_wol02bapp_norma_pm_10','sensor.parcel_locker_wol02bapp_norma_pm_2_5','sensor.parcel_locker_wol02bapp_pm_10','sensor.parcel_locker_wol02bapp_pm_2_5','sensor.parcel_locker_wol02bapp_polish_air_quality_index','sensor.parcel_locker_wol02bapp_temperatura','sensor.parcel_locker_wol02bapp_wilgotnosc','sensor.pralka_current_status','sensor.swiatlo_kuchnia_temperatura_urzadzenia','sensor.szuszarka_current_status','sensor.temperatura_garderoba_temperatura','sensor.temperatura_garderoba_wilgotnosc','sensor.termometr_lazienka_bateria','sensor.termometr_lazienka_temperatura','sensor.termometr_lazienka_wilgotnosc','sensor.termometr_ogrod_cisnienie','sensor.termometr_ogrod_temperatura','sensor.termometr_ogrod_wilgotnosc','sensor.salon_termometr_salon_cisnienie','sensor.salon_termometr_salon_temperatura','sensor.salon_termometr_salon_wilgotnosc','sensor.termometr_sypialnia_cisnienie','sensor.termometr_sypialnia_temperatura','sensor.termometr_sypialnia_wilgotnosc','sensor.timmerflotte_temp_hmd_sensor_temperatura','sensor.sypialnia_paula_paula_temperatura_temperatura','sensor.timmerflotte_temp_hmd_sensor_wilgotnosc','sensor.sypialnia_paula_paula_temperatura_wilgotnosc','sensor.zamel_mew_01_energia_pobrana','sensor.zamel_mew_01_moc_l1','sensor.zamel_mew_01_moc_l2','sensor.zamel_mew_01_moc_l3','sensor.zamel_mew_01_napiecie_l1','sensor.zamel_mew_01_napiecie_l2','sensor.zamel_mew_01_napiecie_l3','sensor.sensor_52067_pm10','sensor.sensor_52067_pm2_5','sun.sun','switch.s1e_poddasze_reflektor','switch.s1e_poddasze_srodkowy','switch.s1e_poddasze_prawy','switch.furtka','switch.szafa_wiatrolap','switch.smart_switch_b78c','switch.ekspres_socket_2','camera.front_2','camera.tyl_2','weather.forecast_dom'];
 
 function rebuildPollFilter(){
   var map={}, list=POLL_IDS.slice(0), extras=[], i, id, dyn, k, out=[];
@@ -4328,12 +4328,29 @@ function setC(ok,errMsg){
 }
 
 // CAMERY — stabilny MJPEG + migawka; bez restartu co 15 s
-var CAMS=[['camera.front','cam-front','cam-front-v','camoff-front'],['camera.tyl','cam-tyl','cam-tyl-v','camoff-tyl']];
-var CAM_DASH=['camera.front','cam-dash','cam-dash-v','camoff-dash'];
+// Źródło: kamery z Frigate (ostatnia klatka trzymana w pamięci — odpowiedź od ręki, bez budzenia EZVIZ).
+// Gdy Frigate niedostępny — zapas na kamery z integracji EZVIZ.
+var CAMS=[['camera.front_2','cam-front','cam-front-v','camoff-front'],['camera.tyl_2','cam-tyl','cam-tyl-v','camoff-tyl']];
+var CAM_DASH=['camera.front_2','cam-dash','cam-dash-v','camoff-dash'];
+var CAM_FALLBACK={'camera.front_2':'camera.front','camera.tyl_2':'camera.tyl'};
+function camSrc(eid){
+  var e=E[eid];
+  if(e&&e.state!=='unavailable'&&e.attributes&&(e.attributes.access_token||e.attributes.entity_picture)) return eid;
+  return CAM_FALLBACK[eid]||eid;
+}
+// Szerokość migawki dopasowana do kafla (HA zmniejsza obraz przed wysłaniem — mniej danych i dekodowania na A6X)
+function camWidthQ(imgId){
+  var img=imgId&&document.getElementById(imgId), box=img&&img.parentNode;
+  var w=box&&box.clientWidth?box.clientWidth:480;
+  w=Math.ceil(w*Math.min(window.devicePixelRatio||1,2)/160)*160;
+  w=Math.max(320,Math.min(w,1280));
+  // Frigate patrzy tylko na wysokość (latest.jpg?h=), EZVIZ/HA na szerokość — podaj obie (16:9)
+  return '&width='+w+'&height='+Math.round(w*9/16);
+}
 // iPad 4 / iOS 10: MJPEG w <img> zjada CPU i RAM (A6X, 1 GB) → migawki co CAM_SNAP_MS,
 // strumień na żywo dopiero po stuknięciu w kamerę (zakładka Kamery). Wymuszenie strumienia: localStorage ha_cam_stream=1
 var CAM_STREAM=!isLegacySafari()||sGet('ha_cam_stream')==='1';
-var CAM_SNAP_MS=3000;
+var CAM_SNAP_MS=1000; // kolejna klatka dopiero po przyjściu poprzedniej (camSnapBusy)
 var camSnapBusy={};
 var camLive={};
 var camTimers={};
@@ -4348,27 +4365,27 @@ function camClearTimer(imgId){
 // ?token= w camera_proxy przyjmuje tylko token samej kamery (atrybut access_token), nie token logowania.
 // Zły token HA liczy jako nieudane logowanie i banuje IP urządzenia.
 function camAccessToken(eid){
-  var e=E[eid];
+  var e=E[camSrc(eid)];
   if(!e||e.state==='unavailable'||!e.attributes||!e.attributes.access_token) return '';
   return e.attributes.access_token;
 }
 function camStreamUrl(eid){
   var t=camAccessToken(eid);
   if(!HA||!t) return '';
-  return HA.replace(/\/$/,'')+'/api/camera_proxy_stream/'+eid+'?token='+encodeURIComponent(t);
+  return HA.replace(/\/$/,'')+'/api/camera_proxy_stream/'+camSrc(eid)+'?token='+encodeURIComponent(t);
 }
-function camProxySnapUrl(eid){
+function camProxySnapUrl(eid,imgId){
   var t=camAccessToken(eid);
   if(!HA||!t) return '';
-  return HA.replace(/\/$/,'')+'/api/camera_proxy/'+eid+'?token='+encodeURIComponent(t)+'&_='+(new Date()).getTime();
+  return HA.replace(/\/$/,'')+'/api/camera_proxy/'+camSrc(eid)+'?token='+encodeURIComponent(t)+camWidthQ(imgId)+'&_='+(new Date()).getTime();
 }
-function camSnapUrl(eid){
-  var e=E[eid];
+function camSnapUrl(eid,imgId){
+  var e=E[camSrc(eid)];
   if(!e||e.state==='unavailable') return '';
-  if(!e.attributes||!e.attributes.entity_picture) return camProxySnapUrl(eid);
+  if(!e.attributes||!e.attributes.entity_picture) return camProxySnapUrl(eid,imgId);
   var p=e.attributes.entity_picture;
-  var base=(p.indexOf('http')===0)?p:(HA+p);
-  return base+(base.indexOf('?')>=0?'&':'?')+'_='+(new Date()).getTime();
+  var base=(p.indexOf('http')===0)?p:(HA.replace(/\/$/,'')+p);
+  return base+(base.indexOf('?')>=0?'&':'?')+camWidthQ(imgId).substring(1)+'&_='+(new Date()).getTime();
 }
 function camShowOff(offId,on,imgId){
   if(on&&imgId&&camHadFrame[imgId]) return;
@@ -4414,16 +4431,24 @@ function camSnapRefresh(eid,imgId,offId,force){
   var img=document.getElementById(imgId);
   if(!img||dimmed) return;
   if(!force&&camLive[imgId]==='mjpeg'&&img.naturalWidth>0) return;
-  var full=camSnapUrl(eid);
+  var full=camSnapUrl(eid,imgId);
   if(!full) return;
   var pre=new Image();
   camSnapBusy[imgId]=Date.now();
   pre.onload=function(){
     camSnapBusy[imgId]=0;
+    pre.onload=pre.onerror=null;
     if(dimmed) return;
-    if(!force&&camLive[imgId]==='mjpeg'&&img.naturalWidth>0) return;
-    img.src=full;
-    img.style.display='block';
+    var cur=document.getElementById(imgId);
+    if(!cur) return;
+    if(!force&&camLive[imgId]==='mjpeg'&&cur.naturalWidth>0) return;
+    if(camIsStreaming(cur)){ cur.src=full; cur.style.display='block'; }
+    else{
+      // Podmiana gotowego obrazka zamiast img.src=full: bez drugiego pobrania i bez mignięcia
+      pre.id=cur.id; pre.alt=cur.alt; pre.className=cur.className; pre.style.display='block';
+      cur.onload=cur.onerror=null;
+      cur.parentNode.replaceChild(pre,cur);
+    }
     // Pusty <video> (czarny, min. 120 px) ukrywał dotąd tylko start MJPEG — w trybie migawek ukryj go tutaj
     var vid=document.getElementById(imgId+'-v');
     if(vid&&vid.style.display!=='none') camHideVideo(vid);
@@ -4491,7 +4516,7 @@ function camPauseSlot(slot,showOffIfEmpty){
   if(camIsStreaming(img)){
     // Zamknij połączenie MJPEG (bez tego strumień leci dalej pod wygaszonym ekranem)
     img.onload=null; img.onerror=null;
-    var u=camSnapUrl(slot[0]);
+    var u=camSnapUrl(slot[0],imgId);
     if(u) img.src=u; else img.removeAttribute('src');
   }
   camLiveMark(imgId,false);
