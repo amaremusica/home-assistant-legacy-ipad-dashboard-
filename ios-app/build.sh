@@ -28,7 +28,7 @@ xcrun -sdk iphoneos clang \
   -Xarch_armv7 -marm \
   -isysroot "$SDK_DIR" -miphoneos-version-min=10.0 \
   -fobjc-arc -Os -Wall \
-  -framework Foundation -framework CoreGraphics -framework UIKit -framework WebKit \
+  -framework Foundation -framework CoreGraphics -framework UIKit -framework WebKit -framework ImageIO \
   src/main.m -o "$OUT/HAPanel"
 xcrun strip -x "$OUT/HAPanel"
 

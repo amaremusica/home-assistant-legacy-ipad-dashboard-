@@ -40,6 +40,10 @@ ideviceinstaller -i build/HAPanel.ipa
 
 Profil deweloperski jest ważny rok — potem `./sign.sh` z nowym profilem i ponowna instalacja.
 
+## Natywny podgląd kamer (1.1)
+
+Strona wysyła `postMessage({cam:{list:[{name,url}],index}})`, a aplikacja otwiera pełnoekranowy podgląd MJPEG (`camera_proxy_stream`). Dekodowanie odbywa się w tle przez ImageIO, w rozmiarze ekranu. Po zerwaniu połączenia aplikacja pyta stronę o świeży adres przez `window.haNativeCamUrl(i)` i powiadamia ją przez `window.haNativeCam(true|false)`, żeby panel nie gasił ekranu i wstrzymał swoje migawki.
+
 ## Instalacja przez Wi-Fi (iPad na ścianie, bez kabla)
 
 1. Na Macu uruchom `python3 ota/server.py <IP-Maca>`. Przy pierwszym uruchomieniu utworzy lokalne CA w `ota/certs/`. Tego katalogu nie ma w repozytorium, bo zawiera klucze prywatne.

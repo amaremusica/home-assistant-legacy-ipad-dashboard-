@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<!-- build: v11.13.44 -->
+<!-- build: v11.13.45 -->
 <title>Dom</title>
 <style>
 :root {
@@ -1056,7 +1056,7 @@ body.legacy-safari nav{background:var(--glass2);}
                 <button class="mbtn play" onclick="voStart()" title="Nagrzej — silnik na 15 min">&#128293;</button>
               </div>
             </div>
-            <div class="camcard camcard-dash camcard-dash-nav" id="dashcam-card" onclick="goTab('kamery')" title="Kamery">
+            <div class="camcard camcard-dash camcard-dash-nav" id="dashcam-card" onclick="dashCamTap()" title="Kamery">
               <video id="cam-dash-v" autoplay muted playsinline webkit-playsinline></video>
               <img id="cam-dash" alt="Brama" style="display:none"><div class="camoff" id="camoff-dash">brak obrazu</div><div class="camlbl">📷 Brama</div>
             </div>
@@ -1417,7 +1417,7 @@ function sGet(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e
 function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}_st[k]=v;}
 
 // CONFIG
-var BUILD='11.13.44';
+var BUILD='11.13.45';
 var HA='',TOK='',DIM=45000;
 var updRemote='';
 var fetchBusy=false;
@@ -4645,10 +4645,36 @@ function camSnapTick(){
     camSnapRefresh(sl[i][0],sl[i][1],sl[i][3],true);
   }
 }
+// Aplikacja HA Panel (od v2): natywny podgląd na żywo na pełnym ekranie — system dekoduje obraz,
+// strona tylko podaje adres strumienia. W Safari zostaje dotychczasowe przełączanie migawki ↔ MJPEG.
+var nativeCamOn=false;
+function nativeCams(){ try{ return !!(window.HAPanelNative&&HAPanelNative.cams&&window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.hapanel); }catch(e){ return false; } }
+window.haNativeCamUrl=function(i){ var sl=CAMS[i]; return sl?camStreamUrl(sl[0]):''; };
+window.haNativeCam=function(on){
+  nativeCamOn=!!on;
+  if(on){ if(idleTimer){ clearTimeout(idleTimer); idleTimer=null; } camPauseAll(); }
+  else{ lastTouch=Date.now(); armDimTimer(); refreshCameras(true); }
+};
+function camOpenNative(i){
+  if(!nativeCams()) return false;
+  var list=[], k, url, img;
+  for(k=0;k<CAMS.length;k++){
+    url=camStreamUrl(CAMS[k][0]); if(!url) continue;
+    img=document.getElementById(CAMS[k][1]);
+    if(k===i) i=list.length;
+    list.push({name:(img&&img.getAttribute('alt'))||CAMS[k][0],url:url});
+  }
+  if(!list.length) return false;
+  try{ webkit.messageHandlers.hapanel.postMessage({cam:{list:list,index:Math.min(i,list.length-1)}}); return true; }catch(e){ return false; }
+}
+// Kafel kamery na stronie głównej: w aplikacji od razu podgląd na żywo, w Safari zakładka Kamery
+function dashCamTap(){ if(!camOpenNative(0)) goTab('kamery'); }
 // Stuknięcie w kamerę na zakładce Kamery: przełącz migawki ↔ na żywo (MJPEG)
 function camTapLive(i){
   var sl=CAMS[i];
-  if(!sl||CAM_STREAM||dimmed) return;
+  if(!sl||dimmed) return;
+  if(camOpenNative(i)) return;
+  if(CAM_STREAM) return;
   if(camIsStreaming(document.getElementById(sl[1]))){ camPauseSlot(sl,false); camLive[sl[1]]='snap'; return; }
   camStartMjpeg(sl[0],sl[1],sl[2],sl[3]);
   camLiveMark(sl[1],true);
@@ -4748,6 +4774,7 @@ function armDimTimer(){
   if(idleTimer) clearTimeout(idleTimer);
   idleTimer=setTimeout(function(){
     idleTimer=null;
+    if(nativeCamOn){ armDimTimer(); return; } // natywny podgląd kamery otwarty — nie wygaszaj
     setDim(true);
   },DIM);
 }
